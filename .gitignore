@@ -1,9 +1,9 @@
 # Python and local tools
 __pycache__/
 *.pyc
-.venv-power/
+.venv*/
 
-# Large or regenerable data: stays on this PC only
+# Large or regenerable data: stays on the PC only
 *.fastq
 *.paf
 *.mmi
@@ -11,21 +11,9 @@ __pycache__/
 *.tar.gz
 .bench.lock
 DEST
+
+# Local folders that are not part of this repo
 slorado-accuracy-tmp/
 docs-riley/
-
-# Copies pulled from the Jetson (they belong to the slorado-riley-v2 repo)
 jetson-docs-latest/
-**/jetson-campaign-runs/power/
-**/jetson-campaign-runs/console/
-**/jetson-campaign-runs/kept*/
-**/jetson-prefreeze-runs/kept*/
-**/variants-csv/
-
-# archive/: only what is already tracked stays tracked; new files dropped in here are ignored
-/archive/**
-!/archive/README.md
-
-# the one-off cleanup script
-cleanup.sh
-
+_restructure/

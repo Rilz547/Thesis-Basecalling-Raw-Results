@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build final-results-for-report/ from final-results-for-report/raw/ (stdlib only).
+"""Build results/ from raw/ (stdlib only).
 
-    python3 final-results-for-report/_build/build_final_results.py
+    python3 build/build_results.py
 
-Reads only raw/, writes every other CSV in final-results-for-report/. Safe to re-run.
+Reads only raw/, writes the chart-ready CSVs in results/. Safe to re-run.
+Not written here: results/accuracy/exactness.csv, results/discussion-figures/ and plot_overlap.py (see results/README.md).
 Per-run logic mirrors the harness's analyze.py (timed + status ok, outliers in excluded-runs.json
 removed, net energy = gross - idle power x window).
 """
@@ -18,8 +19,9 @@ import statistics as st
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent  # repo root
 RAW = ROOT / "raw"
+OUT = ROOT / "results"
 RAILS = ("in", "cg", "soc", "resid")
 STAGE_ORDER = ["upstream", "ov_off", "ov_on", "lb_baseline", "lb_best", "spec", "cb_off", "cb_on", "paper_xavier",
                "ov_off_patched", "spec_patched", "spec_patched_paperflags", "ov_on_sameblock"]
@@ -324,10 +326,10 @@ def main():
     summary.sort(key=lambda a: (a["mode"] != "A", sort_key(a)))
     S = lambda st_, cell, mode="A": agg.get((st_, cell, mode))
 
-    print("00-all-results")
-    write(ROOT / "00-all-results" / "summary.csv", [rounded(a) for a in summary], AGG_COLS)
+    print("all-results")
+    write(OUT / "all-results" / "summary.csv", [rounded(a) for a in summary], AGG_COLS)
     run_cols = list(camp[0].keys())
-    write(ROOT / "00-all-results" / "runs.csv", sorted(allruns, key=lambda x: (x["mode"] != "A", sort_key(x), x["rep"])), run_cols)
+    write(OUT / "all-results" / "runs.csv", sorted(allruns, key=lambda x: (x["mode"] != "A", sort_key(x), x["rep"])), run_cols)
 
     A = [a for a in summary if a["mode"] == "A"]
     dna4 = ["dna_fast_1k", "dna_fast_20k", "dna_hac_1k", "dna_hac_20k"]
@@ -353,9 +355,9 @@ def main():
             rows.append(rounded(row))
         return rows
 
-    # ---- D1
-    print("D1-overlap")
-    write(ROOT / "D1-overlap" / "overlap.csv", pair(dna4 + rna4, "ov_off", "ov_on", s1_rna="ov_on_sameblock"))
+    # ---- overlap-decode
+    print("overlap-decode")
+    write(OUT / "overlap-decode" / "overlap.csv", pair(dna4 + rna4, "ov_off", "ov_on", s1_rna="ov_on_sameblock"))
     bundle = tidy_jsonl(load_jsonl("variants-bundle.jsonl"), "variants-bundle")
     bagg = aggregate(bundle)
     steps = [("ref_upstream", "754a74d", "upstream release"), ("u_timing", "3403f19", "+ LSTM layer-timing instrumentation"),
@@ -374,11 +376,11 @@ def main():
                                  "change_vs_previous_step_pct": pct(a["t_real_mean_s"], prev["t_real_mean_s"]) if prev else None,
                                  "cumulative_change_vs_upstream_pct": pct(a["t_real_mean_s"], first["t_real_mean_s"])}))
             prev = a
-    write(ROOT / "D1-overlap" / "upstream-to-ovoff-by-commit.csv", rows)
+    write(OUT / "overlap-decode" / "upstream-to-ovoff-by-commit.csv", rows)
 
-    # ---- D2
-    print("D2-load-imbalance")
-    write(ROOT / "D2-load-imbalance" / "load-imbalance.csv", pair(dna4, "lb_baseline", "lb_best"))
+    # ---- load-balancing
+    print("load-balancing")
+    write(OUT / "load-balancing" / "load-imbalance.csv", pair(dna4, "lb_baseline", "lb_best"))
     fs = defaultdict(dict)
     for x in csv.DictReader((RAW / "older-sweeps" / "flush-sweep-timings-with-output.csv").open()):
         fs[int(x["flush"])][x["mode"]] = x
@@ -389,17 +391,17 @@ def main():
                              "time_change_pct": pct(num(n_["real_s"]), num(f_["real_s"])), "batches": int(n_["batches"]),
                              "padded_share_of_batch_pct": num(n_["padded_pct"]),
                              "note": "DNA FAST 1k, FASTQ written, older runner, single runs"}))
-    write(ROOT / "D2-load-imbalance" / "streaming-flush-sweep.csv", rows)
+    write(OUT / "load-balancing" / "streaming-flush-sweep.csv", rows)
 
-    # ---- D3
-    print("D3-speculative-decode")
+    # ---- speculative-decoding
+    print("speculative-decoding")
 
     def spec_extra(b, n):
         return {"spec_accept_rate": n["spec_alpha_mean"], "spec_draft_mean_s": n["spec_draft_mean_s"],
                 "spec_repair_mean_s": n["spec_repair_mean_s"],
                 "identity_change_vs_lb_best_pp": (n["median_identity"] - b["median_identity"]) * 100,
                 "identity_change_vs_upstream_pp": n["identity_change_vs_upstream_pp"]}
-    write(ROOT / "D3-speculative-decode" / "speculative-decode.csv", pair(dna4 + rna4, "lb_best", "spec", extra=spec_extra))
+    write(OUT / "speculative-decoding" / "speculative-decode.csv", pair(dna4 + rna4, "lb_best", "spec", extra=spec_extra))
     pairing = tidy_jsonl(load_jsonl("variants-pairing.jsonl"), "variants-pairing")
     rows = []
     for c in ("dna_fast_1k", "dna_fast_20k", "dna_hac_1k"):
@@ -412,10 +414,10 @@ def main():
                                      "spec_on_n": len(on), "spec_on_mean_s": mean(on), "spec_on_sd_s": sd(on),
                                      "time_change_pct": pct(mean(on), mean(off)),
                                      "note": "same binary 49ac641, --speculative-decode=no vs yes, interleaved"}))
-    write(ROOT / "D3-speculative-decode" / "same-binary-check.csv", rows)
+    write(OUT / "speculative-decoding" / "same-binary-check.csv", rows)
 
-    # ---- D4
-    print("D4-combined")
+    # ---- combined-effect
+    print("combined-effect")
     rows = []
     for c in dna4 + rna4:
         chain = ["upstream", "ov_off", "ov_on", "lb_baseline", "lb_best", "spec"] if c.startswith("dna") else \
@@ -435,7 +437,7 @@ def main():
                                  "speedup_vs_upstream_x": ratio(up["t_real_mean_s"], a["t_real_mean_s"]),
                                  "identity_change_vs_upstream_pp": a.get("identity_change_vs_upstream_pp"),
                                  "note": a["note"]}))
-    write(ROOT / "D4-combined" / "stage-chain.csv", rows)
+    write(OUT / "combined-effect" / "stage-chain.csv", rows)
     rows = []
     for c in dna4 + rna4:
         base = S("ov_off", c)
@@ -446,7 +448,7 @@ def main():
                                      "bases_per_s_mean_k": a["bases_per_s_mean_k"],
                                      "samples_per_s_change_vs_ov_off_pct": pct(a["samples_per_s_mean_M"], base["samples_per_s_mean_M"]),
                                      "note": a["note"]}))
-    write(ROOT / "D4-combined" / "throughput.csv", rows)
+    write(OUT / "combined-effect" / "throughput.csv", rows)
     rows = []
     for a in summary:
         if a["mode"] != "A" or a["source"] != "campaign":
@@ -456,11 +458,11 @@ def main():
             rows.append(rounded({"cell": a["cell"], "stage": a["stage"], "mode_A_mean_s": a["t_real_mean_s"], "mode_A_n": a["n"],
                                  "mode_B_mean_s": b["t_real_mean_s"], "mode_B_n": b["n"],
                                  "mode_B_vs_A_change_pct": pct(b["t_real_mean_s"], a["t_real_mean_s"])}))
-    write(ROOT / "D4-combined" / "output-mode-cost.csv", rows)
+    write(OUT / "combined-effect" / "output-mode-cost.csv", rows)
     mode_cost = [x["mode_B_vs_A_change_pct"] for x in rows]
 
-    # ---- D4c 500k
-    print("D4c-500k")
+    # ---- 500k-reads
+    print("500k-reads")
     c = "dna_fast_500k"
     desc = {"upstream": ("upstream release", "754a74d"), "ov_off_patched": ("ov_off + barrier fix (500k baseline)", "7cec6c5 + fix"),
             "spec_patched": ("spec + barrier fix, campaign flags", "49ac641 + fix"),
@@ -491,10 +493,10 @@ def main():
                          "time_change_vs_upstream_pct": pct(PREPRINT["real_s"], up["t_real_mean_s"]),
                          "flags": "-t 8 -B 500M -K 2000 -c 10000 -C 200",
                          "note": "published value, different device; not a controlled comparison; no energy reported"}))
-    write(ROOT / "D4c-500k" / "500k.csv", rows)
+    write(OUT / "500k-reads" / "500k.csv", rows)
 
-    # ---- D4d upstream dev
-    print("D4d-upstream-dev")
+    # ---- upstream-dev-branch
+    print("upstream-dev-branch")
     dev = tidy_jsonl(load_jsonl("variants-dev.jsonl"), "variants-dev")
     dagg = aggregate(dev)
     lab = {"ref_upstream": "upstream release (754a74d)", "bdev": "upstream dev branch (c2ca899)",
@@ -510,10 +512,10 @@ def main():
                                  "speedup_vs_upstream_x": ratio(b["t_real_mean_s"], a["t_real_mean_s"]),
                                  "median_identity": ac.get("median_identity"),
                                  "note": "two interleaved blocks pooled"}))
-    write(ROOT / "D4d-upstream-dev" / "upstream-dev.csv", rows)
+    write(OUT / "upstream-dev-branch" / "upstream-dev.csv", rows)
 
-    # ---- D4e power mode
-    print("D4e-power-mode")
+    # ---- power-mode
+    print("power-mode")
     rows = []
     for f, lab_ in (("clocks-off-20261031T125204.jsonl", "1: jetson_clocks off"), ("clocks-on-20261031T131306.jsonl", "2: jetson_clocks on"),
                     ("clocks-off2-20261031T132545.jsonl", "3: jetson_clocks off again")):
@@ -523,7 +525,7 @@ def main():
                                  "t_real_sd_s": a["t_real_sd_s"], "E_gross_mean_J": a["E_gross_mean_J"], "P_mean_W": a["P_mean_W"],
                                  "P_idle_W": a["P_idle_W"], "gpu_mhz_mean": a["gpu_mhz_mean"],
                                  "note": "25 W mode; outside the frozen harness's pre-flight checks"}))
-    write(ROOT / "D4e-power-mode" / "clock-pinning.csv", rows)
+    write(OUT / "power-mode" / "clock-pinning.csv", rows)
     mx = aggregate(tidy_jsonl(load_jsonl("maxn-maxn-20261031T190909.jsonl"), "maxn"))
     rows = []
     for c in ("dna_fast_1k", "dna_hac_1k", "dna_fast_20k"):
@@ -536,10 +538,10 @@ def main():
                                  "campaign_25W_time_change_vs_upstream_pct": camp_["time_change_vs_upstream_pct"] if camp_ else None,
                                  "E_gross_mean_J": a["E_gross_mean_J"], "gpu_mhz_mean": a["gpu_mhz_mean"],
                                  "note": "MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks"}))
-    write(ROOT / "D4e-power-mode" / "maxn.csv", rows)
+    write(OUT / "power-mode" / "maxn.csv", rows)
 
-    # ---- D4f tuning sweeps
-    print("D4f-tuning-sweeps")
+    # ---- tuning-sweeps
+    print("tuning-sweeps")
     rows = []
     for f in ("csweep-20261102T153435.jsonl", "csweep-20261104T165506.jsonl", "csweep-20261104T170716.jsonl"):
         recs = load_jsonl(f)
@@ -561,7 +563,7 @@ def main():
         if x["t_real_mean_s"] and c128:
             x["change_vs_C128_pct"] = r(pct(x["t_real_mean_s"], c128), 2)
         x["note"] = "DNA 1k, mode A, desktop session running; other flags as in the campaign"
-    write(ROOT / "D4f-tuning-sweeps" / "batch-width.csv", rows,
+    write(OUT / "tuning-sweeps" / "batch-width.csv", rows,
           ["stage", "cell", "C", "status", "n", "t_real_mean_s", "t_real_sd_s", "change_vs_C128_pct", "peak_ram_mean_gb", "note"])
     rows = []
     cs = tidy_jsonl(load_jsonl("csweep-20261102T142917.jsonl"), "csweep") + tidy_jsonl(load_jsonl("csweep-20261102T150956.jsonl"), "csweep")
@@ -578,7 +580,7 @@ def main():
                              "change_vs_c12288_pct": pct(mean([x["t_real_s"] for x in v]), ref),
                              "peak_ram_mean_gb": mean([x["peak_ram_gb"] for x in v]), "median_identity": ac.get("median_identity"),
                              "note": "upstream only; 20k is one run with FASTQ written (mode B)" if c.endswith("20k") else "upstream only"}))
-    write(ROOT / "D4f-tuning-sweeps" / "chunk-length.csv", rows)
+    write(OUT / "tuning-sweeps" / "chunk-length.csv", rows)
     probes = [x for x in load_jsonl("climits-20261104T155822.jsonl") if x.get("kind") == "limit_probe"]
     g = defaultdict(list)
     for x in probes:
@@ -592,10 +594,10 @@ def main():
                      "C_values_probed": " ".join(str(x["C"]) for x in sorted(v, key=lambda y: y["C"])),
                      "note": "DNA 20k reads; 'fits' = still running after 100 s; SUP = HAC build with the SUP model" if mod == "sup"
                      else "DNA 20k reads; 'fits' = still running after 100 s"})
-    write(ROOT / "D4f-tuning-sweeps" / "batch-width-memory-limits.csv", rows)
+    write(OUT / "tuning-sweeps" / "batch-width-memory-limits.csv", rows)
 
-    # ---- D5 accuracy
-    print("D5-accuracy")
+    # ---- accuracy
+    print("accuracy")
     rows = []
     for (s_, c), ac in sorted(acc.items(), key=lambda kv: sort_key({"stage": kv[0][0], "cell": kv[0][1]})):
         u = acc.get(("upstream", c))
@@ -608,12 +610,12 @@ def main():
                              "n_reads": ac["n_reads"], "n_alignments": ac["n_alignments"], "map_rate": ac["map_rate"],
                              "reference": ac["reference"], "minimap2": "2.24, --secondary=no", "source_file": ac["source_file"],
                              "note": ac["note"]}))
-    write(ROOT / "D5-accuracy" / "accuracy.csv", rows)
-    shutil.copy(RAW / "accuracy" / "minimap2-2.26-recheck.csv", ROOT / "D5-accuracy" / "minimap2-2.26-recheck.csv")
-    print("  D5-accuracy/minimap2-2.26-recheck.csv  (copied)")
+    write(OUT / "accuracy" / "accuracy.csv", rows)
+    shutil.copy(RAW / "accuracy" / "minimap2-2.26-recheck.csv", OUT / "accuracy" / "minimap2-2.26-recheck.csv")
+    print("  accuracy/minimap2-2.26-recheck.csv  (copied)")
 
-    # ---- D6 energy
-    print("D6-energy")
+    # ---- energy
+    print("energy")
     rows = []
     for c in dna4 + rna4:
         for s_ in ("upstream", "ov_off", "ov_on", "lb_baseline", "lb_best", "spec"):
@@ -625,19 +627,19 @@ def main():
                                                        "E_residual_mean_J", "J_per_1k_reads", "J_per_Mbase",
                                                        "energy_change_vs_ov_off_pct", "net_energy_change_vs_ov_off_pct",
                                                        "energy_change_vs_upstream_pct", "net_energy_change_vs_upstream_pct", "note")}))
-    write(ROOT / "D6-energy" / "energy.csv", rows)
+    write(OUT / "energy" / "energy.csv", rows)
 
-    # ---- E1 cpu beam
-    print("E1-cpu-beam")
+    # ---- cpu-beam-search
+    print("cpu-beam-search")
     rows = pair(["dna_fast_1k", "dna_fast_20k", "dna_hac_1k", "dna_hac_20k"], "cb_off", "cb_on",
                 extra=lambda b, n: {"cb_off_gpu_load_pct": b["gpu_load_mean_pct"], "cb_on_gpu_load_pct": n["gpu_load_mean_pct"],
                                     "cb_off_cpu_util_pct": b["cpu_util_mean_pct"], "cb_on_cpu_util_pct": n["cpu_util_mean_pct"],
                                     "cb_off_P_mean_W": b["P_mean_W"], "cb_on_P_mean_W": n["P_mean_W"]})
     rows.append({"cell": "dna_hac_20k", "note": "cb_on not measured: the harness stall detector killed every attempt (no progress output)"})
-    write(ROOT / "E1-cpu-beam" / "cpu-beam.csv", rows, list(rows[0].keys()))
+    write(OUT / "cpu-beam-search" / "cpu-beam.csv", rows, list(rows[0].keys()))
 
-    # ---- E4 RNA speculative
-    print("E4-rna-speculative")
+    # ---- rna-speculative-decoding
+    print("rna-speculative-decoding")
     rows = []
     for f in sorted((RAW / "older-sweeps").glob("explore-rna*.json")):
         d = json.loads(f.read_text())
@@ -651,14 +653,14 @@ def main():
                                  "time_change_vs_lb_best_pct": pct(x["real_s"], ref["real_s"]) if x["real_s"] else None,
                                  "identity_change_vs_lb_best_pp": (x["identity"] - ref["identity"]) * 100 if x["identity"] else None,
                                  "bases": x["bases"], "note": "1k reads, single runs, FASTQ written; reference = lb_best"}))
-    write(ROOT / "E4-rna-speculative" / "rna-threshold-grid.csv", rows)
+    write(OUT / "rna-speculative-decoding" / "rna-threshold-grid.csv", rows)
 
-    # ---- E5 traces
-    print("E5-gpu-hangs")
-    (ROOT / "E5-gpu-hangs").mkdir(exist_ok=True)
+    # ---- gpu-hangs
+    print("gpu-hangs")
+    (OUT / "gpu-hangs").mkdir(exist_ok=True)
     for p in sorted((RAW / "traces").iterdir()):
-        shutil.copy(p, ROOT / "E5-gpu-hangs" / p.name)
-        print(f"  E5-gpu-hangs/{p.name}  (copied)")
+        shutil.copy(p, OUT / "gpu-hangs" / p.name)
+        print(f"  gpu-hangs/{p.name}  (copied)")
 
     # ---- facts for the README
     facts = {"mode_B_vs_A_min_pct": min(mode_cost), "mode_B_vs_A_max_pct": max(mode_cost)}

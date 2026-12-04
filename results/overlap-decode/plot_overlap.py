@@ -1,5 +1,5 @@
 # %% [markdown]
-# # D.1 Overlap decode - charts
+# # Overlap decode - charts
 # Run cell by cell (VS Code "Run Cell", or paste into Jupyter) or all at once: `python3 plot_overlap.py`.
 # Reads the two CSVs in this folder; writes PNG + SVG into `charts/` next to this file.
 # Mode A (`-o /dev/null`) throughout. Baseline = `ov_off`.
@@ -17,8 +17,8 @@ except NameError:
     HERE = Path.cwd()
 for cand in (
     HERE,
-    HERE / "D1-overlap",
-    HERE / "final-results-for-report" / "D1-overlap",
+    HERE / "overlap-decode",
+    HERE / "results" / "overlap-decode",
 ):
     if (cand / "overlap.csv").exists():
         break
