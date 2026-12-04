@@ -1,0 +1,9 @@
+[2026-11-19 17:12:37.423] [info] Running: "basecaller" "/home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0" "/home/riley/data/pod5/dna_20k.pod5" "--emit-fastq" "--no-trim" "--disable-read-splitting" "-x" "cuda:0"
+[2026-11-19 17:12:37.524] [info] Using CUDA devices:
+[2026-11-19 17:12:37.524] [info] cuda:0 - Orin
+[2026-11-19 17:12:38.248] [info]  - Note: FASTQ output is not recommended as not all data can be preserved.
+[2026-11-19 17:12:38.249] [info] > Creating basecall pipeline
+[2026-11-19 17:14:23.831] [info] > Finished in (ms): 105576
+[2026-11-19 17:14:23.831] [info] > Simplex reads basecalled: 20000
+[2026-11-19 17:14:23.831] [info] > Basecalled @ Samples/s: 1.061623e+07
+[2026-11-19 17:14:23.832] [info] > Finished

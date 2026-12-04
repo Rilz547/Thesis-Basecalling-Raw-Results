@@ -1,0 +1,47 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/rna004_130bps_hac@v5.1.0
+input path:         /home/riley/data/PNXRXX240011_reads_20k.blow5
+output path:        /dev/null
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     128
+no. threads:        8
+overlap:            150
+
+[parse_qscore_params::INFO] mean_qscore_start_pos not found in config toml, setting default to 60
+[basecaller_main::0.951*1.68] 4096 Entries (148.9M bytes) loaded
+[basecaller_main::160.503*0.82] 4096 Entries (148.9M bytes) processed
+[basecaller_main::160.877*0.82] 4096 Entries (147.4M bytes) loaded
+[basecaller_main::318.427*0.82] 4096 Entries (147.4M bytes) processed
+[basecaller_main::318.803*0.82] 4096 Entries (146.7M bytes) loaded
+[basecaller_main::474.681*0.82] 4096 Entries (146.7M bytes) processed
+[basecaller_main::475.047*0.82] 4096 Entries (147.1M bytes) loaded
+[basecaller_main::631.159*0.82] 4096 Entries (147.1M bytes) processed
+[basecaller_main::631.506*0.82] 3616 Entries (129.1M bytes) loaded
+[basecaller_main::769.094*0.82] 3616 Entries (129.1M bytes) processed
+[basecaller_main] total entries: 20000
+[basecaller_main] total bytes: 719.2 M
+[basecaller_main] model initialization: 0.530 sec
+[basecaller_main] data loading: 1.826 sec
+[basecaller_main] data processing: 766.681 sec
+[basecaller_main]     - parse: 3.088 sec
+[basecaller_main]     - preprocess: 1.148 sec
+[basecaller_main]     - runners: 762.285 sec
+[basecaller_main]          - synchronisation: 0.000 sec
+[basecaller_main]          - model runner [0]: 762.279 sec
+[basecaller_main]             - accept: 4.200 sec
+[basecaller_main]             - basecall: 758.079 sec
+[basecaller_main]                 - inference: 654.518 sec
+[basecaller_main]                 - decode: 86.386 sec
+[basecaller_main]             - modcall: 0.000 sec
+[basecaller_main]     - postprocess: 0.161 sec
+[basecaller_main]     - mod_preprocess: 0.000 sec
+[basecaller_main]     - mod_postprocess: 0.000 sec
+[basecaller_main] data output: 0.052 sec
+[basecaller_main] data free: 0.063 sec
+[main] Version: 0.5.0-beta
+[main] CMD: /home/riley/bench-stages/upstream/slorado basecaller -C 128 -c 12288 -K 4096 -p 150 -o /dev/null /home/riley/slorado-riley-v2/models/rna004_130bps_hac@v5.1.0 /home/riley/data/PNXRXX240011_reads_20k.blow5
+[main] Real time: 769.202 sec; CPU time: 629.601 sec; Peak RAM: 5.922 GB
+

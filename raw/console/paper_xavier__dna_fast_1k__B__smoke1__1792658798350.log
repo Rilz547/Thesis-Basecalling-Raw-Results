@@ -1,0 +1,35 @@
+
+slorado base-caller version 0.4.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0
+input path:         /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_1k.blow5
+output path:        /home/riley/bench-out/tmp/paper_xavier__dna_fast_1k__B__smoke1__1792658798350.fastq
+device:             cuda:all
+chunk size:         10000
+batch size:         2000
+gpu batch size:     200
+no. threads:        8
+overlap:            150
+
+[parse_qscore_params::INFO] mean_qscore_start_pos not found in config toml, setting default to 60
+[basecaller_main::0.247*4.59] 1000 Entries (49.5M bytes) loaded
+[basecaller_main::13.495*0.35] 1000 Entries (49.5M bytes) processed
+[basecaller_main] total entries: 1000
+[basecaller_main] total bytes: 49.5 M
+[basecaller_main] model initialization: 0.198 sec
+[basecaller_main] data loading: 0.047 sec
+[basecaller_main] data processing: 13.248 sec
+[basecaller_main]     - parse: 0.391 sec
+[basecaller_main]     - preprocess: 0.139 sec
+[basecaller_main]     - runners: 12.711 sec
+[basecaller_main]          - synchronisation: 0.000 sec
+[basecaller_main]          - model runner [0]: 12.710 sec
+[basecaller_main]             - accept: 0.105 sec
+[basecaller_main]             - basecall: 12.605 sec
+[basecaller_main]                 - inference: 8.214 sec
+[basecaller_main]                 - decode: 4.109 sec
+[basecaller_main]     - postprocess: 0.007 sec
+[basecaller_main] data output: 0.017 sec
+[main] Version: 0.4.0-beta
+[main] CMD: /home/riley/bench-stages/paper/slorado basecaller -t 8 -B 500M -K 2000 -c 10000 -C 200 -o /home/riley/bench-out/tmp/paper_xavier__dna_fast_1k__B__smoke1__1792658798350.fastq /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0 /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_1k.blow5
+[main] Real time: 13.533 sec; CPU time: 4.785 sec; Peak RAM: 3.217 GB
+

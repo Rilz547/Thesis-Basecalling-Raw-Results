@@ -1,0 +1,62 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_hac@v5.0.0
+input path:         /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_20k.blow5
+output path:        /dev/null
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     256
+no. threads:        8
+overlap:            150
+
+[parse_qscore_params::INFO][1;34m mean_qscore_start_pos not found in config toml, setting default to 60[0m
+[basecaller_main::1.298*1.43] 4096 Entries (201.7M bytes) loaded
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+terminate called after throwing an instance of 'c10::Error'
+  what():  NVML_SUCCESS == r INTERNAL ASSERT FAILED at "/opt/pytorch/c10/cuda/CUDACachingAllocator.cpp":1165, please report a bug to PyTorch. 
+Exception raised from reportProcessMemoryInfo at /opt/pytorch/c10/cuda/CUDACachingAllocator.cpp:1165 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xec (0xffffa3bac0ac in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, char const*) + 0x88 (0xffffa3b45c8c in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #2: <unknown function> + 0x43f590 (0xffff973df590 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x440f2c (0xffff973e0f2c in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #4: <unknown function> + 0x44165c (0xffff973e165c in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #5: at::detail::empty_generic(c10::ArrayRef<long>, c10::Allocator*, c10::DispatchKeySet, c10::ScalarType, std::optional<c10::MemoryFormat>) + 0x4c0 (0xffffa4925890 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: at::detail::empty_cuda(c10::ArrayRef<long>, c10::ScalarType, std::optional<c10::Device>, std::optional<c10::MemoryFormat>) + 0xe0 (0xffff9a614490 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #7: at::detail::empty_cuda(c10::ArrayRef<long>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x88 (0xffff9a6146e8 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #8: at::native::empty_cuda(c10::ArrayRef<long>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x48 (0xffff9ab84a38 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #9: <unknown function> + 0x1362030 (0xffff9a632030 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #10: <unknown function> + 0x1362174 (0xffff9a632174 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #11: at::_ops::empty_memory_format::redispatch(c10::DispatchKeySet, c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x110 (0xffffa4978160 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: <unknown function> + 0x1128580 (0xffffa4988580 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #13: at::_ops::empty_memory_format::call(c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x140 (0xffffa4979f90 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #14: <unknown function> + 0x10e77dc (0xffffa49477dc in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: at::native::empty_like(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x180 (0xffffa495a260 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0x1128eb0 (0xffffa4988eb0 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #17: at::_ops::empty_like::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x1f8 (0xffffa497f948 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #18: <unknown function> + 0x10dd72c (0xffffa493d72c in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #19: at::native::clone(at::Tensor const&, std::optional<c10::MemoryFormat>) + 0x20c (0xffffa4959dac in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #20: <unknown function> + 0x11290e4 (0xffffa49890e4 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #21: at::_ops::clone::call(at::Tensor const&, std::optional<c10::MemoryFormat>) + 0x1a0 (0xffffa4975fd0 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #22: at::native::contiguous(at::Tensor const&, c10::MemoryFormat) + 0xf4 (0xffffa524fed4 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #23: <unknown function> + 0x1129d94 (0xffffa4989d94 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #24: at::_ops::contiguous::call(at::Tensor const&, c10::MemoryFormat) + 0x188 (0xffffa4985558 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #25: at::TensorBase::__dispatch_contiguous(c10::MemoryFormat) const + 0x40 (0xffffa4d3b420 in /home/riley/slorado_venv/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #26: <unknown function> + 0x33998 (0xaaaaab9c3998 in /home/riley/bench-stages/upstream/slorado)
+frame #27: <unknown function> + 0x2de2c (0xaaaaab9bde2c in /home/riley/bench-stages/upstream/slorado)
+frame #28: <unknown function> + 0x30b14 (0xaaaaab9c0b14 in /home/riley/bench-stages/upstream/slorado)
+frame #29: <unknown function> + 0x30cbc (0xaaaaab9c0cbc in /home/riley/bench-stages/upstream/slorado)
+frame #30: <unknown function> + 0x80398 (0xffff99180398 in /lib/aarch64-linux-gnu/libc.so.6)
+frame #31: <unknown function> + 0xe9e9c (0xffff991e9e9c in /lib/aarch64-linux-gnu/libc.so.6)
+

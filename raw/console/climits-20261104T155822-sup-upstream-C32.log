@@ -1,0 +1,16 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_sup@v5.0.0
+input path:         /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_20k.blow5
+output path:        /dev/null
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     32
+no. threads:        8
+overlap:            150
+
+[is_tx_model_config::INFO][1;34m transformer model detected for config at: /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_sup@v5.0.0/config.toml[0m
+[parse_qscore_params::INFO][1;34m mean_qscore_start_pos not found in config toml, setting default to 60[0m
+[load_tx_model::INFO][1;34m flash attention disabled[0m
+[basecaller_main::3.253*0.96] 4096 Entries (201.7M bytes) loaded
