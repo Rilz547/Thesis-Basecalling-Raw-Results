@@ -1,0 +1,13 @@
+cell,stage,description,n,t_real_mean_s,t_real_sd_s,time_change_vs_upstream_pct,speedup_vs_upstream_x,median_identity,note
+dna_fast_1k,ref_upstream,upstream release (754a74d),10,13.872,0.073,0.0,1.0,0.940763,two interleaved blocks pooled
+dna_fast_1k,bdev,upstream dev branch (c2ca899),10,13.899,0.039,0.2,0.998,0.940763,two interleaved blocks pooled
+dna_fast_1k,bdev_async,"upstream dev branch, --async=yes",10,13.476,0.077,-2.85,1.029,0.940763,two interleaved blocks pooled
+dna_fast_1k,spec_on,author's spec (49ac641),10,9.131,0.04,-34.18,1.519,0.935276,two interleaved blocks pooled
+dna_hac_1k,ref_upstream,upstream release (754a74d),10,49.329,0.298,0.0,1.0,0.976852,two interleaved blocks pooled
+dna_hac_1k,bdev,upstream dev branch (c2ca899),10,49.389,0.27,0.12,0.999,0.976852,two interleaved blocks pooled
+dna_hac_1k,bdev_async,"upstream dev branch, --async=yes",10,49.079,0.298,-0.51,1.005,0.976852,two interleaved blocks pooled
+dna_hac_1k,spec_on,author's spec (49ac641),10,44.813,0.284,-9.16,1.101,0.97549,two interleaved blocks pooled
+dna_fast_20k,ref_upstream,upstream release (754a74d),6,254.221,1.045,0.0,1.0,0.939375,two interleaved blocks pooled
+dna_fast_20k,bdev,upstream dev branch (c2ca899),6,253.624,0.568,-0.23,1.002,0.939381,two interleaved blocks pooled
+dna_fast_20k,bdev_async,"upstream dev branch, --async=yes",6,247.834,0.775,-2.51,1.026,0.939381,two interleaved blocks pooled
+dna_fast_20k,spec_on,author's spec (49ac641),6,159.534,1.589,-37.25,1.594,0.934853,two interleaved blocks pooled

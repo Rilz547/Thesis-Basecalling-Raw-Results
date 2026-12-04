@@ -1,0 +1,8 @@
+stage,model,largest_C_that_fits,smallest_C_that_failed,C_values_probed,note
+upstream,fast,272,288,192 240 256 272 288 384,DNA 20k reads; 'fits' = still running after 100 s
+ov_on,fast,176,192,96 144 160 176 192,DNA 20k reads; 'fits' = still running after 100 s
+spec,fast,1024,,512 640 800 992 1024,DNA 20k reads; 'fits' = still running after 100 s
+upstream,hac,224,240,128 192 224 240 256,DNA 20k reads; 'fits' = still running after 100 s
+ov_on,hac,176,192,96 144 160 176 192,DNA 20k reads; 'fits' = still running after 100 s
+spec,hac,320,336,192 288 304 320 336 384,DNA 20k reads; 'fits' = still running after 100 s
+upstream,sup,48,64,32 48 64,DNA 20k reads; 'fits' = still running after 100 s; SUP = HAC build with the SUP model

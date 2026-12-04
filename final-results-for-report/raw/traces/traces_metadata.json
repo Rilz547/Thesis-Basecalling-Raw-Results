@@ -1,0 +1,128 @@
+{
+  "a_normal_1k": {
+    "run_id": "spec__dna_fast_1k__A__timed1__1792729540783",
+    "stage": "spec",
+    "cell": "dna_fast_1k",
+    "mode": "A (-o /dev/null)",
+    "rows": 352,
+    "real_time_s": 9.125,
+    "logged_interval_s": 17.55,
+    "windows_t_s": {
+      "timed (harness): [start, start + Real time]": [
+        3.571,
+        12.696
+      ],
+      "process lifetime: [launch, exit]": [
+        3.035,
+        13.548
+      ],
+      "August power-record style: [launch - 1.2 s sleep, exit]": [
+        1.835,
+        13.548
+      ]
+    },
+    "energy_VDD_IN": {
+      "timed": {
+        "E_in_J": 125.4,
+        "Pmean_in_W": 13.742,
+        "window_s": 9.125
+      },
+      "process lifetime": {
+        "E_in_J": 136.34,
+        "Pmean_in_W": 12.968,
+        "window_s": 10.514
+      },
+      "August power-record style": {
+        "E_in_J": 142.46,
+        "Pmean_in_W": 12.162,
+        "window_s": 11.714
+      }
+    },
+    "recorded_in_runs_jsonl": {
+      "E_in_J": 125.4,
+      "E_in_J_proc": 136.34,
+      "E_in_J_1hz_emulated": 124.67
+    },
+    "block_idle_power": {
+      "before_W": 5.069292799123269,
+      "after_W": 5.100216771254358
+    }
+  },
+  "b_hung_20k": {
+    "hung": {
+      "run_id": "lb_baseline__dna_fast_20k__A__timed1__1792817828187",
+      "status": "failed",
+      "killed_by": "wall_cap",
+      "rows": 2648,
+      "process_s_until_kill": 935.336,
+      "drop_below_7W_s_after_launch": 128.9,
+      "kill_s_after_launch": 935.3,
+      "extract_starts_s_after_launch": 8.9,
+      "drop_t_s": 120.0,
+      "kill_t_s": 926.5,
+      "mean_VDD_IN_after_drop_W": 6.06
+    },
+    "normal": {
+      "run_id": "lb_baseline__dna_fast_20k__A__timed1__1792818805888",
+      "real_time_s": 173.887,
+      "rows": 1714,
+      "note": "same offsets from launch as the hung extract; the normal run finishes and its trace ends after the idle tail"
+    },
+    "block_idle_power": {
+      "before_W": 5.114045661286485,
+      "after_W": 5.166835783074231
+    },
+    "t_note": "t = 0 at the start of each extract, i.e. the same number of seconds after each run's launch"
+  },
+  "c_500k_spec": {
+    "runs": [
+      {
+        "label": "attempt 1",
+        "run_id": "spec__dna_fast_500k__B__timed1__1792808620327",
+        "status": "hung, killed by the stall detector",
+        "hang_s_after_launch": 2449.5,
+        "kill_s_after_launch": 3332.3,
+        "mean_VDD_IN_after_hang_W": 6.037,
+        "csv": "trace_c_500k_spec_hung_attempt1.csv"
+      },
+      {
+        "label": "attempt 2",
+        "run_id": "spec__dna_fast_500k__B__timed1__1792811975347",
+        "status": "hung, killed by the stall detector",
+        "hang_s_after_launch": 1183.2,
+        "kill_s_after_launch": 2066.7,
+        "mean_VDD_IN_after_hang_W": 6.043,
+        "csv": "trace_c_500k_spec_hung_attempt2.csv"
+      },
+      {
+        "label": "attempt 3",
+        "run_id": "spec__dna_fast_500k__B__timed1__1792894352978",
+        "status": "hung, killed by the stall detector",
+        "hang_s_after_launch": 3211.2,
+        "kill_s_after_launch": 4089.6,
+        "mean_VDD_IN_after_hang_W": 6.041,
+        "csv": "trace_c_500k_spec_hung_attempt3.csv"
+      },
+      {
+        "label": "attempt 4",
+        "run_id": "spec__dna_fast_500k__B__timed1__1792898465443",
+        "status": "hung, killed by the stall detector",
+        "hang_s_after_launch": 3228.3,
+        "kill_s_after_launch": 4124.2,
+        "mean_VDD_IN_after_hang_W": 6.051,
+        "csv": "trace_c_500k_spec_hung_attempt4.csv"
+      },
+      {
+        "label": "patched",
+        "run_id": "x_barrier__dna_fast_500k__B__timed1__1793584905817",
+        "status": "completed",
+        "real_time_s": 3970.071,
+        "exit_s_after_launch": 3974.7,
+        "csv": "trace_c_500k_spec_patched.csv"
+      }
+    ],
+    "idle_W_campaign_spec_blocks": 5.091,
+    "bin_s": 2.0,
+    "t_note": "t = seconds since each run's slorado launch; each CSV row is the mean over one bin"
+  }
+}

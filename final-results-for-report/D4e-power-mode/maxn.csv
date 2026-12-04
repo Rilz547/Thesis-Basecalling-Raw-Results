@@ -1,0 +1,10 @@
+cell,stage,n,t_real_mean_s,t_real_sd_s,time_change_vs_upstream_pct,campaign_25W_time_change_vs_upstream_pct,E_gross_mean_J,gpu_mhz_mean,note
+dna_fast_1k,upstream,3,11.816,0.013,0.0,0.0,163.4,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks
+dna_fast_1k,ov_off,3,9.718,0.015,-17.75,-17.32,143.5,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks
+dna_fast_1k,spec,3,8.062,0.067,-31.77,-34.1,129.3,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks
+dna_hac_1k,upstream,3,48.036,0.297,0.0,0.0,859.6,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks
+dna_hac_1k,ov_off,3,45.381,0.13,-5.53,-5.78,824.6,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks
+dna_hac_1k,spec,3,44.159,0.203,-8.07,-9.57,822.6,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks
+dna_fast_20k,upstream,1,223.822,0.0,0.0,0.0,3213.0,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks
+dna_fast_20k,ov_off,1,181.632,0.0,-18.85,-19.63,2827.3,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks
+dna_fast_20k,spec,1,148.313,0.0,-33.74,-37.47,2543.3,1020.0,MAXN_SUPER + jetson_clocks on; outside the frozen harness's pre-flight checks

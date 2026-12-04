@@ -1,16 +1,31 @@
-/slorado-accuracy-tmp
+# Python and local tools
 __pycache__/
+*.pyc
 .venv-power/
-# Jetson run data: keep the FASTQs out of git (large, reproducible from the runs)
-final-campaign/jetson-prefreeze-runs/kept*/
-final-campaign/jetson-campaign-runs/kept*/
+
+# Large or regenerable data: stays on this PC only
 *.fastq
 *.paf
+*.mmi
+*.tar
+*.tar.gz
 .bench.lock
 DEST
+slorado-accuracy-tmp/
+docs-riley/
 
-# Raw Jetson campaign output (large, regenerable)
-final-campaign/jetson-campaign-runs/power/
-final-campaign/jetson-campaign-runs/console/
-final-campaign/jetson-campaign-runs/hang-hunt/
-final-campaign/jetson-campaign-runs/*.tar
+# Copies pulled from the Jetson (they belong to the slorado-riley-v2 repo)
+jetson-docs-latest/
+**/jetson-campaign-runs/power/
+**/jetson-campaign-runs/console/
+**/jetson-campaign-runs/kept*/
+**/jetson-prefreeze-runs/kept*/
+**/variants-csv/
+
+# archive/: only what is already tracked stays tracked; new files dropped in here are ignored
+/archive/**
+!/archive/README.md
+
+# the one-off cleanup script
+cleanup.sh
+

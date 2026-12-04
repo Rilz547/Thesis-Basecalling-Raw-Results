@@ -1,0 +1,5 @@
+timestamp,fastq,n_reads,n_alignments,map_rate,accuracy_median,expected_median,delta_vs_expected,nsys_pulled,reference
+2026-11-30T02:52:11.835659+00:00,output_fast_1k-dna-dorado.fastq,1000,1029,102.9%,0.939243,0.940696,-0.001453,,/home/riley/Desktop/slorado_analysis/ref/hg38noAlt.fa
+2026-11-30T02:52:24.452851+00:00,output_fast_20k-dna-dorado.fastq,20000,20834,104.2%,0.938531,-,-,,/home/riley/Desktop/slorado_analysis/ref/hg38noAlt.fa
+2026-11-30T02:52:29.900140+00:00,output_hac_1k-dna-dorado.fastq,1000,1098,109.8%,0.978158,0.976852,+0.001306,,/home/riley/Desktop/slorado_analysis/ref/hg38noAlt.fa
+2026-11-30T02:52:43.923679+00:00,output_hac_20k-dna-dorado.fastq,20000,22182,110.9%,0.977495,-,-,,/home/riley/Desktop/slorado_analysis/ref/hg38noAlt.fa

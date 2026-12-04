@@ -1,0 +1,9 @@
+cell,lb_best_n,lb_best_mean_s,lb_best_sd_s,spec_n,spec_mean_s,spec_sd_s,time_change_pct,speedup_x,energy_change_pct,net_energy_change_pct,lb_best_median_identity,spec_median_identity,spec_accept_rate,spec_draft_mean_s,spec_repair_mean_s,identity_change_vs_lb_best_pp,identity_change_vs_upstream_pp,note
+dna_fast_1k,5,9.847,0.02,5,9.122,0.022,-7.37,1.08,-6.81,-6.4,0.941,0.935,0.759,0.104,3.83,-0.55,-0.549,
+dna_fast_20k,3,172.027,0.088,3,158.26,0.367,-8.0,1.087,-6.8,-6.14,0.939,0.935,0.73,0.478,46.148,-0.452,-0.452,
+dna_hac_1k,5,45.119,0.165,5,44.748,0.067,-0.82,1.008,-0.38,-0.14,0.977,0.975,0.827,0.027,0.503,-0.136,-0.136,
+dna_hac_20k,3,872.756,2.091,3,870.638,1.047,-0.24,1.002,-0.1,0.02,0.977,0.976,0.809,0.178,2.169,-0.181,-0.181,
+rna_fast_1k,5,7.753,0.038,5,7.116,0.033,-8.22,1.09,-8.26,-8.21,0.934,0.893,0.905,0.017,0.793,-4.164,-4.164,campaign value; RNA change vs ov_off crosses two blocks; campaign value; RNA change vs ov_off crosses two blocks
+rna_fast_20k,3,135.987,0.168,3,121.068,0.112,-10.97,1.123,-9.64,-8.9,0.933,0.89,0.905,0.256,3.23,-4.319,-4.319,campaign value; RNA change vs ov_off crosses two blocks; campaign value; RNA change vs ov_off crosses two blocks
+rna_hac_1k,5,35.471,0.072,5,34.967,0.103,-1.42,1.014,-1.35,-1.26,0.972,0.968,0.93,0.026,0.428,-0.346,-0.346,campaign value; RNA change vs ov_off crosses two blocks; campaign value; RNA change vs ov_off crosses two blocks
+rna_hac_20k,3,708.302,1.633,3,700.137,0.845,-1.15,1.012,-1.06,-0.97,0.972,0.968,0.925,0.127,2.047,-0.349,-0.349,campaign value; RNA change vs ov_off crosses two blocks; campaign value; RNA change vs ov_off crosses two blocks

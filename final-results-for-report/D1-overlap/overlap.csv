@@ -1,0 +1,9 @@
+cell,ov_off_n,ov_off_mean_s,ov_off_sd_s,ov_on_n,ov_on_mean_s,ov_on_sd_s,time_change_pct,speedup_x,energy_change_pct,net_energy_change_pct,ov_off_median_identity,ov_on_median_identity,note
+dna_fast_1k,5,11.444,0.015,5,10.155,0.019,-11.26,1.127,-5.4,-1.35,0.941,0.941,
+dna_fast_20k,3,203.413,0.213,2,173.828,0.321,-14.54,1.17,-6.29,-1.46,0.939,0.939,n = 2 after the 3 % outlier rule; a replicate block gave 176.5 s (n = 3)
+dna_hac_1k,5,46.621,0.045,5,45.241,0.032,-2.96,1.03,-0.25,0.97,0.977,0.977,
+dna_hac_20k,3,907.605,5.548,3,877.488,2.799,-3.32,1.034,-0.41,0.86,0.977,0.977,
+rna_fast_1k,5,9.006,0.024,5,8.403,0.012,-6.69,1.072,-2.15,1.23,0.934,0.934,"headline baseline for RNA, measured after the campaign (variants-rna-ovoff); RNA ov_on measured in the same block as RNA ov_off (used for the RNA ov_off -> ov_on step)"
+rna_fast_20k,3,164.424,0.361,3,145.987,0.134,-11.21,1.126,-4.47,-0.38,0.933,0.933,"headline baseline for RNA, measured after the campaign (variants-rna-ovoff); RNA ov_on measured in the same block as RNA ov_off (used for the RNA ov_off -> ov_on step)"
+rna_hac_1k,5,36.148,0.082,5,35.23,0.067,-2.54,1.026,-0.09,1.02,0.972,0.972,"headline baseline for RNA, measured after the campaign (variants-rna-ovoff); RNA ov_on measured in the same block as RNA ov_off (used for the RNA ov_off -> ov_on step)"
+rna_hac_20k,3,726.527,0.716,3,707.953,0.711,-2.56,1.026,0.13,1.29,0.972,0.972,"headline baseline for RNA, measured after the campaign (variants-rna-ovoff); RNA ov_on measured in the same block as RNA ov_off (used for the RNA ov_off -> ov_on step)"

@@ -1,0 +1,16 @@
+cell,mode,c_requested,c_effective,n,t_real_mean_s,t_real_sd_s,change_vs_c12288_pct,peak_ram_mean_gb,median_identity,note
+dna_fast_1k,A,6000,6000,3,13.19,0.043,-4.09,1.85,0.939817,upstream only
+dna_fast_1k,A,8000,7998,3,13.339,0.047,-3.01,2.09,0.940598,upstream only
+dna_fast_1k,A,10000,9996,3,13.383,0.053,-2.69,2.32,0.940541,upstream only
+dna_fast_1k,A,12288,12288,3,13.753,0.006,0.0,2.58,0.940763,upstream only
+dna_fast_1k,A,16000,15996,3,15.102,0.025,9.81,3.02,0.94027,upstream only
+dna_fast_20k,B,6000,6000,1,243.04,0.0,-4.28,3.78,0.939377,upstream only; 20k is one run with FASTQ written (mode B)
+dna_fast_20k,B,8000,7998,1,247.202,0.0,-2.64,4.01,0.939437,upstream only; 20k is one run with FASTQ written (mode B)
+dna_fast_20k,B,10000,9996,1,247.962,0.0,-2.34,4.21,0.939419,upstream only; 20k is one run with FASTQ written (mode B)
+dna_fast_20k,B,12288,12288,1,253.906,0.0,0.0,4.45,0.939375,upstream only; 20k is one run with FASTQ written (mode B)
+dna_fast_20k,B,16000,15996,1,275.608,0.0,8.55,4.82,0.93927,upstream only; 20k is one run with FASTQ written (mode B)
+dna_hac_1k,A,6000,6000,3,47.477,0.243,-3.63,2.48,0.977625,upstream only
+dna_hac_1k,A,8000,7998,3,47.905,0.028,-2.76,3.23,0.977249,upstream only
+dna_hac_1k,A,10000,9996,3,47.793,0.133,-2.99,3.28,0.977219,upstream only
+dna_hac_1k,A,12288,12288,3,49.264,0.077,0.0,4.23,0.976852,upstream only
+dna_hac_1k,A,16000,15996,3,52.608,0.143,6.79,5.05,0.976852,upstream only

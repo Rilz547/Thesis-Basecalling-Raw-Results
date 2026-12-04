@@ -1,0 +1,45 @@
+cell,stage,n,t_real_mean_s,P_mean_W,P_idle_W,E_gross_mean_J,E_gross_sd_J,E_net_mean_J,E_cpu_gpu_cv_mean_J,E_soc_mean_J,E_residual_mean_J,J_per_1k_reads,J_per_Mbase,energy_change_vs_ov_off_pct,net_energy_change_vs_ov_off_pct,energy_change_vs_upstream_pct,net_energy_change_vs_upstream_pct,note
+dna_fast_1k,upstream,5,13.842,11.82,5.1,163.6,1.0,93.0,63.9,40.5,59.2,163.6,41.07,14.32,9.66,0.0,0.0,"unmodified release 754a74d; end-to-end context, NOT the headline baseline"
+dna_fast_1k,ov_off,5,11.444,12.51,5.1,143.2,0.2,84.8,57.0,36.0,50.1,143.2,35.92,0.0,0.0,-12.52,-8.81,"headline baseline (7cec6c5, overlap off)"
+dna_fast_1k,ov_on,5,10.155,13.34,5.09,135.4,0.1,83.7,55.5,33.8,46.1,135.4,33.98,-5.4,-1.35,-17.25,-10.04,
+dna_fast_1k,lb_baseline,5,10.096,13.47,5.13,136.0,0.1,84.3,55.8,33.9,46.3,136.0,34.13,-4.98,-0.67,-16.88,-9.42,
+dna_fast_1k,lb_best,5,9.847,13.67,5.1,134.6,0.1,84.4,55.6,33.5,45.5,134.6,33.78,-5.96,-0.49,-17.74,-9.26,
+dna_fast_1k,spec,5,9.122,13.75,5.09,125.5,0.2,79.0,50.5,31.9,43.1,125.5,31.55,-12.36,-6.86,-23.34,-15.06,
+dna_fast_20k,upstream,3,253.095,12.58,5.1,3184.4,8.9,1893.2,1261.7,811.9,1110.8,159.2,38.93,13.12,6.44,0.0,0.0,"unmodified release 754a74d; end-to-end context, NOT the headline baseline"
+dna_fast_20k,ov_off,3,203.413,13.84,5.1,2815.2,6.7,1778.6,1159.0,720.5,935.8,140.8,34.42,0.0,0.0,-11.59,-6.05,"headline baseline (7cec6c5, overlap off)"
+dna_fast_20k,ov_on,2,173.828,15.18,5.09,2638.1,1.8,1752.6,1133.4,659.3,845.4,131.9,32.25,-6.29,-1.46,-17.16,-7.42,n = 2 after the 3 % outlier rule; a replicate block gave 176.5 s (n = 3)
+dna_fast_20k,lb_baseline,3,174.882,15.27,5.13,2669.7,21.1,1773.2,1140.0,669.4,860.3,133.5,32.64,-5.17,-0.3,-16.16,-6.34,
+dna_fast_20k,lb_best,3,172.027,15.32,5.1,2635.3,1.2,1758.3,1133.4,656.9,845.1,131.8,32.22,-6.39,-1.14,-17.24,-7.12,
+dna_fast_20k,spec,3,158.26,15.52,5.09,2456.0,1.4,1650.3,1028.6,627.9,799.5,122.8,30.06,-12.76,-7.21,-22.87,-12.83,
+dna_hac_1k,upstream,5,49.481,16.35,5.1,808.9,1.2,556.5,374.3,186.5,248.1,808.9,200.56,5.35,4.94,0.0,0.0,"unmodified release 754a74d; end-to-end context, NOT the headline baseline"
+dna_hac_1k,ov_off,5,46.621,16.47,5.1,767.8,0.3,530.2,355.3,178.7,233.8,767.8,190.38,0.0,0.0,-5.08,-4.71,"headline baseline (7cec6c5, overlap off)"
+dna_hac_1k,ov_on,5,45.241,16.93,5.09,765.9,2.0,535.4,360.5,174.6,230.8,765.9,189.89,-0.25,0.97,-5.32,-3.78,
+dna_hac_1k,lb_baseline,5,45.229,16.98,5.13,768.2,0.6,536.3,361.7,174.7,231.8,768.2,190.46,0.04,1.15,-5.04,-3.62,
+dna_hac_1k,lb_best,5,45.119,16.92,5.1,763.6,1.4,533.6,359.7,173.7,230.3,763.6,189.33,-0.55,0.63,-5.6,-4.11,
+dna_hac_1k,spec,5,44.748,17.0,5.09,760.7,2.1,532.8,355.8,174.9,229.9,760.7,189.04,-0.93,0.49,-5.96,-4.24,
+dna_hac_20k,upstream,3,956.722,16.67,5.1,15948.5,23.4,11067.5,7401.6,3708.9,4837.9,797.4,192.58,3.84,3.11,0.0,0.0,"unmodified release 754a74d; end-to-end context, NOT the headline baseline"
+dna_hac_20k,ov_off,3,907.605,16.92,5.1,15359.2,22.0,10734.1,7181.0,3539.2,4639.1,768.0,185.47,0.0,0.0,-3.69,-3.01,"headline baseline (7cec6c5, overlap off)"
+dna_hac_20k,ov_on,3,877.488,17.43,5.09,15296.7,26.9,10826.7,7265.1,3478.4,4553.2,764.8,184.71,-0.41,0.86,-4.09,-2.18,
+dna_hac_20k,lb_baseline,3,878.808,17.58,5.13,15447.2,42.1,10942.5,7325.4,3526.7,4595.1,772.4,186.53,0.57,1.94,-3.14,-1.13,
+dna_hac_20k,lb_best,3,872.756,17.43,5.1,15214.6,17.7,10765.1,7232.6,3454.6,4527.4,760.7,183.72,-0.94,0.29,-4.6,-2.73,
+dna_hac_20k,spec,3,870.638,17.46,5.09,15199.2,19.2,10766.8,7164.5,3485.2,4549.5,760.0,183.8,-1.04,0.3,-4.7,-2.72,
+rna_fast_1k,upstream,5,10.679,11.41,5.1,121.9,0.5,67.4,47.5,29.3,45.0,121.9,121.08,12.03,8.05,0.0,0.0,"unmodified release 754a74d; end-to-end context, NOT the headline baseline"
+rna_fast_1k,ov_off,5,9.006,12.08,5.15,108.8,0.3,62.4,43.0,27.1,38.7,108.8,108.08,0.0,0.0,-10.74,-7.45,"headline baseline for RNA, measured after the campaign (variants-rna-ovoff)"
+rna_fast_1k,ov_on,5,8.455,12.61,5.09,106.6,0.3,63.5,42.5,26.7,37.5,106.6,105.88,-2.03,1.82,-12.55,-5.77,campaign value; RNA change vs ov_off crosses two blocks
+rna_fast_1k,lb_best,5,7.753,13.27,5.1,102.9,0.3,63.3,42.1,25.5,35.3,102.9,102.19,-5.46,1.53,-15.61,-6.03,campaign value; RNA change vs ov_off crosses two blocks
+rna_fast_1k,spec,5,7.116,13.26,5.09,94.4,0.1,58.1,37.6,24.0,32.9,94.4,102.39,-13.27,-6.81,-22.58,-13.75,campaign value; RNA change vs ov_off crosses two blocks
+rna_fast_20k,upstream,3,199.665,12.38,5.1,2471.3,1.1,1452.6,985.4,616.3,869.6,123.6,118.74,9.92,3.7,0.0,0.0,"unmodified release 754a74d; end-to-end context, NOT the headline baseline"
+rna_fast_20k,ov_off,3,164.424,13.67,5.15,2248.2,2.6,1400.7,917.8,582.4,748.0,112.4,108.03,0.0,0.0,-9.03,-3.57,"headline baseline for RNA, measured after the campaign (variants-rna-ovoff)"
+rna_fast_20k,ov_on,3,145.268,14.71,5.09,2136.7,1.1,1396.7,900.2,540.2,696.3,106.8,102.67,-4.96,-0.29,-13.54,-3.85,campaign value; RNA change vs ov_off crosses two blocks
+rna_fast_20k,lb_best,3,135.987,15.19,5.1,2065.2,1.1,1371.9,885.9,515.7,663.6,103.3,99.23,-8.14,-2.06,-16.43,-5.56,campaign value; RNA change vs ov_off crosses two blocks
+rna_fast_20k,spec,3,121.068,15.41,5.09,1866.1,0.8,1249.8,781.5,475.8,608.8,93.3,98.36,-17.0,-10.78,-24.49,-13.96,campaign value; RNA change vs ov_off crosses two blocks
+rna_hac_1k,upstream,5,38.378,16.28,5.1,624.8,1.2,429.0,289.7,143.6,191.5,624.8,616.51,4.53,4.28,0.0,0.0,"unmodified release 754a74d; end-to-end context, NOT the headline baseline"
+rna_hac_1k,ov_off,5,36.148,16.54,5.15,597.7,0.7,411.4,279.2,137.0,181.6,597.7,589.78,0.0,0.0,-4.34,-4.1,"headline baseline for RNA, measured after the campaign (variants-rna-ovoff)"
+rna_hac_1k,ov_on,5,35.488,16.88,5.09,599.0,0.7,418.2,282.6,136.6,179.7,599.0,590.99,0.2,1.64,-4.14,-2.53,campaign value; RNA change vs ov_off crosses two blocks
+rna_hac_1k,lb_best,5,35.471,16.86,5.1,598.0,0.9,417.2,282.6,136.1,179.3,598.0,590.06,0.05,1.4,-4.29,-2.76,campaign value; RNA change vs ov_off crosses two blocks
+rna_hac_1k,spec,5,34.967,16.87,5.09,589.9,0.9,411.9,277.5,134.9,177.6,589.9,598.77,-1.31,0.12,-5.58,-3.99,campaign value; RNA change vs ov_off crosses two blocks
+rna_hac_20k,upstream,3,770.43,16.93,5.1,13045.4,131.8,9114.9,6085.0,3021.0,3939.5,652.3,622.23,4.66,4.53,0.0,0.0,"unmodified release 754a74d; end-to-end context, NOT the headline baseline"
+rna_hac_20k,ov_off,3,726.527,17.16,5.15,12464.3,16.0,8719.6,5884.0,2852.0,3728.3,623.2,594.51,0.0,0.0,-4.45,-4.34,"headline baseline for RNA, measured after the campaign (variants-rna-ovoff)"
+rna_hac_20k,ov_on,3,712.655,17.5,5.09,12468.8,28.1,8838.5,5969.7,2814.2,3684.8,623.4,594.73,0.04,1.36,-4.42,-3.03,campaign value; RNA change vs ov_off crosses two blocks
+rna_hac_20k,lb_best,3,708.302,17.5,5.1,12395.3,77.6,8784.2,5930.8,2801.6,3662.8,619.8,591.22,-0.55,0.74,-4.98,-3.63,campaign value; RNA change vs ov_off crosses two blocks
+rna_hac_20k,spec,3,700.137,17.52,5.09,12263.7,21.6,8699.3,5831.9,2789.2,3642.6,613.2,600.93,-1.61,-0.23,-5.99,-4.56,campaign value; RNA change vs ov_off crosses two blocks
