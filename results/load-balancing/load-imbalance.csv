@@ -1,0 +1,5 @@
+cell,lb_baseline_n,lb_baseline_mean_s,lb_baseline_sd_s,lb_best_n,lb_best_mean_s,lb_best_sd_s,time_change_pct,speedup_x,energy_change_pct,net_energy_change_pct,lb_baseline_median_identity,lb_best_median_identity,note
+dna_fast_1k,5,10.096,0.011,5,9.847,0.02,-2.46,1.025,-1.03,0.18,0.941,0.941,
+dna_fast_20k,3,174.882,0.941,3,172.027,0.088,-1.63,1.017,-1.29,-0.84,0.939,0.939,
+dna_hac_1k,5,45.229,0.078,5,45.119,0.165,-0.24,1.002,-0.59,-0.51,0.977,0.977,
+dna_hac_20k,3,878.808,0.993,3,872.756,2.091,-0.69,1.007,-1.51,-1.62,0.977,0.977,

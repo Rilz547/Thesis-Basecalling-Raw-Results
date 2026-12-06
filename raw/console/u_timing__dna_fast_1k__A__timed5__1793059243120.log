@@ -1,0 +1,71 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0
+input path:         /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_1k.blow5
+output path:        /dev/null
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     128
+no. threads:        8
+overlap:            150
+
+[parse_qscore_params::INFO] mean_qscore_start_pos not found in config toml, setting default to 60
+[basecaller_main::0.235*4.62] 1000 Entries (49.5M bytes) loaded
+[basecaller_main::14.230*0.28] 1000 Entries (49.5M bytes) processed
+[basecaller_main] total entries: 1000
+[basecaller_main] total bytes: 49.5 M
+[basecaller_main] model initialization: 0.194 sec
+[basecaller_main] data loading: 0.040 sec
+[basecaller_main] data processing: 13.995 sec
+[basecaller_main]     - parse: 0.341 sec
+[basecaller_main]     - preprocess: 0.016 sec
+[basecaller_main]     - runners: 13.611 sec
+[basecaller_main]          - synchronisation: 0.000 sec
+[basecaller_main]          - model runner [0]: 13.611 sec
+[basecaller_main]             - accept: 0.254 sec
+[basecaller_main]             - basecall: 13.357 sec
+[basecaller_main]                 - inference: 7.328 sec
+[basecaller_main]                     - conv_stack: 1.884 sec
+[basecaller_main]                         - conv[0]: 0.597 sec
+[basecaller_main]                             - shape [N,C,T]: [128, 16, 12288]
+[basecaller_main]                         - conv[1]: 0.637 sec
+[basecaller_main]                             - shape [N,C,T]: [128, 16, 12288]
+[basecaller_main]                         - conv[2]: 0.648 sec
+[basecaller_main]                             - shape [N,C,T]: [128, 96, 2048]
+[basecaller_main]                         - transpose: 0.002 sec
+[basecaller_main]                     - rnns: 4.929 sec
+[basecaller_main]                         - rnn[0] (reverse): 1.557 sec
+[basecaller_main]                             - shape [N,T,C]: [128, 2048, 96]
+[basecaller_main]                             - flip: 0.124 sec
+[basecaller_main]                             - lstm: 1.433 sec
+[basecaller_main]                         - rnn[1] (forward): 0.857 sec
+[basecaller_main]                             - shape [N,T,C]: [128, 2048, 96]
+[basecaller_main]                             - flip: 0.110 sec
+[basecaller_main]                             - lstm: 0.747 sec
+[basecaller_main]                         - rnn[2] (reverse): 0.846 sec
+[basecaller_main]                             - shape [N,T,C]: [128, 2048, 96]
+[basecaller_main]                             - flip: 0.106 sec
+[basecaller_main]                             - lstm: 0.741 sec
+[basecaller_main]                         - rnn[3] (forward): 0.835 sec
+[basecaller_main]                             - shape [N,T,C]: [128, 2048, 96]
+[basecaller_main]                             - flip: 0.100 sec
+[basecaller_main]                             - lstm: 0.734 sec
+[basecaller_main]                         - rnn[4] (reverse): 0.835 sec
+[basecaller_main]                             - shape [N,T,C]: [128, 2048, 96]
+[basecaller_main]                             - flip: 0.101 sec
+[basecaller_main]                             - lstm: 0.733 sec
+[basecaller_main]                     - crf_1: 0.348 sec
+[basecaller_main]                     - crf_2: 0.000 sec
+[basecaller_main]                     - clamp: 0.126 sec
+[basecaller_main]                 - decode: 5.761 sec
+[basecaller_main]             - modcall: 0.000 sec
+[basecaller_main]     - postprocess: 0.027 sec
+[basecaller_main]     - mod_preprocess: 0.000 sec
+[basecaller_main]     - mod_postprocess: 0.000 sec
+[basecaller_main] data output: 0.005 sec
+[basecaller_main] data free: 0.010 sec
+[main] Version: 0.5.0-beta
+[main] CMD: /home/riley/bench-stages/b_3403f19/slorado basecaller -C 128 -c 12288 -K 4096 -p 150 -o /dev/null /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0 /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_1k.blow5
+[main] Real time: 14.260 sec; CPU time: 3.977 sec; Peak RAM: 2.618 GB
+

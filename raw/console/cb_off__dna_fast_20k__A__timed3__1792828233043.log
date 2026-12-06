@@ -1,0 +1,51 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0
+input path:         /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_20k.blow5
+output path:        /dev/null
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     128
+no. threads:        8
+overlap:            150
+
+[basecaller_main::0.433*2.95] 4096 Entries (201.7M bytes) loaded
+[basecaller_main::41.459*0.25] 4096 Entries (201.7M bytes) processed
+[basecaller_main::41.557*0.25] 4096 Entries (212.8M bytes) loaded
+[basecaller_main::82.696*0.22] 4096 Entries (212.8M bytes) processed
+[basecaller_main::82.777*0.22] 4096 Entries (198.2M bytes) loaded
+[basecaller_main::121.318*0.21] 4096 Entries (198.2M bytes) processed
+[basecaller_main::121.400*0.21] 4096 Entries (203.8M bytes) loaded
+[basecaller_main::160.807*0.21] 4096 Entries (203.8M bytes) processed
+[basecaller_main::160.894*0.21] 3616 Entries (181.5M bytes) loaded
+[basecaller_main::196.156*0.20] 3616 Entries (181.5M bytes) processed
+[basecaller_main] total entries: 20000
+[basecaller_main] total bytes: 998.1 M
+[basecaller_main] model initialization: 0.270 sec (0.1%)
+[basecaller_main] data loading: 0.409 sec (0.2%)
+[basecaller_main] data processing: 195.375 sec (99.6%)
+[basecaller_main]     - parse: 3.936 sec (2.0%)
+[basecaller_main]     - preprocess: 0.349 sec (0.2%)
+[basecaller_main]     - runners: 190.818 sec (97.2%)
+[basecaller_main]          - synchronisation: 0.000 sec (0.0%)
+[basecaller_main]          - model runner [0]: 190.812 sec (97.2% util)
+[basecaller_main]             - accept: 5.292 sec (2.7% util)
+[basecaller_main]             - basecall: 185.520 sec (94.5% util)
+[basecaller_main]                 - inference: 117.803 sec (60.0% util)
+[basecaller_main]                     - conv_stack: 27.734 sec (14.1% util)
+[basecaller_main]                     - rnns: 84.690 sec (43.2% util)
+[basecaller_main]                     - crf_1: 3.033 sec (1.5% util)
+[basecaller_main]                     - crf_2: 0.000 sec (0.0% util)
+[basecaller_main]                     - clamp: 2.329 sec (1.2% util)
+[basecaller_main]                 - decode: 67.111 sec (34.2% util)
+[basecaller_main]             - modcall: 0.000 sec (0.0% util)
+[basecaller_main]     - postprocess: 0.272 sec (0.1%)
+[basecaller_main]     - mod_preprocess: 0.000 sec (0.0%)
+[basecaller_main]     - mod_postprocess: 0.000 sec (0.0%)
+[basecaller_main] data output: 0.109 sec (0.1%)
+[basecaller_main] data free: 0.075 sec (0.0%)
+[main] Version: 0.5.0-beta
+[main] CMD: /home/riley/bench-stages/cpubeam/slorado basecaller -C 128 -c 12288 -K 4096 -p 150 --cpu-beam=no -o /dev/null /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0 /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_20k.blow5
+[main] Real time: 196.248 sec; CPU time: 39.617 sec; Peak RAM: 4.582 GB
+

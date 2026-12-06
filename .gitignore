@@ -1,3 +1,19 @@
-/slorado-accuracy-tmp
+# Python and local tools
 __pycache__/
-.venv-power/
+*.pyc
+.venv*/
+
+# Large or regenerable data: stays on the PC only
+*.fastq
+*.paf
+*.mmi
+*.tar
+*.tar.gz
+.bench.lock
+DEST
+
+# Local folders that are not part of this repo
+slorado-accuracy-tmp/
+docs-riley/
+jetson-docs-latest/
+_restructure/

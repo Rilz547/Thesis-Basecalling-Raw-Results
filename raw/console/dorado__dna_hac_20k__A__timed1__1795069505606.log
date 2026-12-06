@@ -1,0 +1,11 @@
+[2026-11-19 17:25:09.190] [info] Running: "basecaller" "/home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_hac@v5.0.0" "/home/riley/data/pod5/dna_20k.pod5" "--emit-fastq" "--no-trim" "--disable-read-splitting" "-x" "cuda:0"
+[2026-11-19 17:25:09.288] [info] Using CUDA devices:
+[2026-11-19 17:25:09.288] [info] cuda:0 - Orin
+[2026-11-19 17:25:09.479] [warning] cuda:0: Requested batch size 256 exceeds maximum safe estimated batch size 64.
+[2026-11-19 17:25:09.479] [warning] cuda:0: Requested batch size 256 exceeds maximum safe estimated batch size 192.
+[2026-11-19 17:25:10.084] [info]  - Note: FASTQ output is not recommended as not all data can be preserved.
+[2026-11-19 17:25:10.085] [info] > Creating basecall pipeline
+[2026-11-19 17:31:02.316] [info] > Finished in (ms): 352223
+[2026-11-19 17:31:02.316] [info] > Simplex reads basecalled: 20000
+[2026-11-19 17:31:02.316] [info] > Basecalled @ Samples/s: 3.182130e+06
+[2026-11-19 17:31:02.317] [info] > Finished

@@ -1,0 +1,16 @@
+cell,step,stage,commit,change,n,t_real_mean_s,t_real_sd_s,change_vs_previous_step_pct,cumulative_change_vs_upstream_pct
+dna_fast_1k,1,ref_upstream,754a74d,upstream release,5,13.815,0.043,,0.0
+dna_fast_1k,2,u_timing,3403f19,+ LSTM layer-timing instrumentation,5,14.252,0.019,3.17,3.17
+dna_fast_1k,3,v10_off,e00bada,+ stream-aware decode and the fork's openfish (not credited),5,11.439,0.031,-19.74,-17.19
+dna_fast_1k,4,v11_off,9f8db24,+ persistent pinned host decode buffers,5,11.464,0.039,0.21,-17.02
+dna_fast_1k,5,ref_ov_off,7cec6c5,= ov_off (overlap off),5,11.439,0.029,-0.21,-17.19
+dna_hac_1k,1,ref_upstream,754a74d,upstream release,5,49.043,0.041,,0.0
+dna_hac_1k,2,u_timing,3403f19,+ LSTM layer-timing instrumentation,5,49.396,0.128,0.72,0.72
+dna_hac_1k,3,v10_off,e00bada,+ stream-aware decode and the fork's openfish (not credited),5,46.422,0.041,-6.02,-5.35
+dna_hac_1k,4,v11_off,9f8db24,+ persistent pinned host decode buffers,5,46.421,0.072,-0.0,-5.35
+dna_hac_1k,5,ref_ov_off,7cec6c5,= ov_off (overlap off),5,46.383,0.041,-0.08,-5.42
+dna_fast_20k,1,ref_upstream,754a74d,upstream release,3,252.3,0.539,,0.0
+dna_fast_20k,2,u_timing,3403f19,+ LSTM layer-timing instrumentation,3,261.844,0.372,3.78,3.78
+dna_fast_20k,3,v10_off,e00bada,+ stream-aware decode and the fork's openfish (not credited),2,204.786,1.299,-21.79,-18.83
+dna_fast_20k,4,v11_off,9f8db24,+ persistent pinned host decode buffers,3,204.169,0.026,-0.3,-19.08
+dna_fast_20k,5,ref_ov_off,7cec6c5,= ov_off (overlap off),3,204.051,0.338,-0.06,-19.12

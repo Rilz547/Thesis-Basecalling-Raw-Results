@@ -1,0 +1,11 @@
+flush_threshold,narrow_batches_real_s,padded_batches_real_s,time_change_pct,batches,padded_share_of_batch_pct,note
+4,56.952,250.682,-77.28,1275,96.9,"DNA FAST 1k, FASTQ written, older runner, single runs"
+8,30.869,126.659,-75.63,638,93.8,"DNA FAST 1k, FASTQ written, older runner, single runs"
+12,22.531,85.103,-73.53,425,90.6,"DNA FAST 1k, FASTQ written, older runner, single runs"
+16,17.584,64.488,-72.73,319,87.5,"DNA FAST 1k, FASTQ written, older runner, single runs"
+24,14.224,43.85,-67.56,213,81.3,"DNA FAST 1k, FASTQ written, older runner, single runs"
+32,11.858,33.588,-64.7,160,75.1,"DNA FAST 1k, FASTQ written, older runner, single runs"
+48,10.502,23.193,-54.72,107,62.8,"DNA FAST 1k, FASTQ written, older runner, single runs"
+64,9.774,17.932,-45.49,80,50.2,"DNA FAST 1k, FASTQ written, older runner, single runs"
+96,10.863,12.894,-15.75,54,26.2,"DNA FAST 1k, FASTQ written, older runner, single runs"
+128,10.602,10.159,4.36,40,0.4,"DNA FAST 1k, FASTQ written, older runner, single runs"

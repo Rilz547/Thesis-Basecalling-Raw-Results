@@ -1,0 +1,112 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0
+input path:         /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_20k.blow5
+output path:        /dev/null
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     128
+no. threads:        8
+overlap:            150
+overlap decode:     no
+fixed-c batch:      no (narrow partials)
+flush threshold:    64
+speculative decode: yes
+spec repair thr:    10.00
+spec margin thr:    2.00
+spec overlap repair:no
+spec agreement:     no
+spec log:           /home/riley/spec-logs/dna_fast_20k.tsv
+
+[parse_qscore_params::INFO][1;34m mean_qscore_start_pos not found in config toml, setting default to 60[0m
+[basecaller_main::0.754*1.71] 4096 Entries (201.7M bytes) loaded
+[basecaller_main::51.459*0.25] 4096 Entries (201.7M bytes) processed
+[basecaller_main::52.005*0.26] 4096 Entries (212.8M bytes) loaded
+[basecaller_main::102.720*0.23] 4096 Entries (212.8M bytes) processed
+[basecaller_main::103.219*0.23] 4096 Entries (198.2M bytes) loaded
+[basecaller_main::151.326*0.22] 4096 Entries (198.2M bytes) processed
+[basecaller_main::151.866*0.22] 4096 Entries (203.8M bytes) loaded
+[basecaller_main::201.084*0.22] 4096 Entries (203.8M bytes) processed
+[basecaller_main::201.563*0.22] 3616 Entries (181.5M bytes) loaded
+[basecaller_main::245.238*0.22] 3616 Entries (181.5M bytes) processed
+
+[basecaller_main] total entries: 20000
+[basecaller_main] total bytes: 998.1 M
+[basecaller_main] model initialization: 0.182 sec
+[basecaller_main] data loading: 2.511 sec
+[basecaller_main] data processing: 242.420 sec
+[basecaller_main]     - parse: 4.151 sec
+[basecaller_main]     - preprocess: 0.406 sec
+[basecaller_main]     - runners: 237.528 sec
+[basecaller_main]          - synchronisation: 0.000 sec
+[basecaller_main]          - model runner [0]: 237.516 sec
+[basecaller_main]             - accept: 5.751 sec
+[basecaller_main]             - basecall: 231.765 sec
+[basecaller_main]                 - inference: 132.335 sec
+[basecaller_main]                     - conv_stack: 31.261 sec
+[basecaller_main]                         - input [N,C,T]: [64, 1, 12288]
+[basecaller_main]                         - conv[0]: 8.247 sec
+[basecaller_main]                             in  [N,C,T]: [64, 1, 12288]
+[basecaller_main]                             out [N,C,T]: [64, 16, 12288]
+[basecaller_main]                             op: 5.973 sec  act: 2.274 sec
+[basecaller_main]                         - conv[1]: 11.205 sec
+[basecaller_main]                             in  [N,C,T]: [64, 16, 12288]
+[basecaller_main]                             out [N,C,T]: [64, 16, 12288]
+[basecaller_main]                             op: 8.972 sec  act: 2.233 sec
+[basecaller_main]                         - conv[2]: 11.768 sec
+[basecaller_main]                             in  [N,C,T]: [64, 16, 12288]
+[basecaller_main]                             out [N,C,T]: [64, 96, 2048]
+[basecaller_main]                             op: 9.535 sec  act: 2.233 sec
+[basecaller_main]                         - transpose: 0.041 sec
+[basecaller_main]                             in  [N,C,T]: [64, 96, 2048]
+[basecaller_main]                             out [N,T,C]: [64, 2048, 96]
+[basecaller_main]                     - rnns: 92.502 sec
+[basecaller_main]                         - rnn[0] (reverse): 21.655 sec
+[basecaller_main]                             in  [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             flip: 2.172 sec  lstm: 19.483 sec
+[basecaller_main]                         - rnn[1] (forward): 17.297 sec
+[basecaller_main]                             in  [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             flip: 2.172 sec  lstm: 15.125 sec
+[basecaller_main]                         - rnn[2] (reverse): 17.218 sec
+[basecaller_main]                             in  [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             flip: 2.157 sec  lstm: 15.061 sec
+[basecaller_main]                         - rnn[3] (forward): 17.219 sec
+[basecaller_main]                             in  [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             flip: 2.159 sec  lstm: 15.060 sec
+[basecaller_main]                         - rnn[4] (reverse): 17.081 sec
+[basecaller_main]                             in  [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [64, 2048, 96]
+[basecaller_main]                             flip: 2.089 sec  lstm: 14.992 sec
+[basecaller_main]                         - rnn_out_flip: 2.032 sec
+[basecaller_main]                             out [N,T,C]: [64, 2048, 96]
+[basecaller_main]                     - crf_1: 5.231 sec
+[basecaller_main]                         in  [N,T,C]: [64, 2048, 96]
+[basecaller_main]                         out [N,T,C]: [64, 2048, 256]
+[basecaller_main]                     - crf_2: 0.000 sec
+[basecaller_main]                     - clamp: 2.385 sec
+[basecaller_main]                 - decode: 97.205 sec
+[basecaller_main]                     - scores [N,T,C]: [5, 2048, 256]
+[basecaller_main]                     - bwd_scan: 8.140 sec
+[basecaller_main]                     - beam_search: 44.116 sec
+[basecaller_main]                     - draft (greedy): 3.443 sec
+[basecaller_main]                     - fwd_post_scan: 21.639 sec
+[basecaller_main]                     - qual_data: 12.493 sec
+[basecaller_main]                     - gen_sequence: 6.963 sec
+[basecaller_main]                     - d2h_copy: 0.221 sec
+[basecaller_main]             - modcall: 0.000 sec
+[basecaller_main] load-imbalance: 1598 GPU batches (1598 tail), 102089 real chunks, 102455 padded slots -> 50.1% of 204544 launched GPU slots wasted on padding
+[basecaller_main] speculative: drafted 102089, repaired 27521 (alpha=0.730 accept), draft 28.808s repair 68.398s
+[basecaller_main]     - postprocess: 0.335 sec
+[basecaller_main]     - mod_preprocess: 0.000 sec
+[basecaller_main]     - mod_postprocess: 0.000 sec
+[basecaller_main] data output: 0.132 sec
+[basecaller_main] data free: 0.098 sec
+[main] Version: 0.5.0-beta
+[main] CMD: /home/riley/bench-stages/spec/slorado basecaller -C 128 -c 12288 -K 4096 -p 150 -o /dev/null --fixed-c-batch=no --flush-threshold=64 --speculative-decode=yes --spec-repair-threshold=10 --spec-margin-threshold=2 --spec-log /home/riley/spec-logs/dna_fast_20k.tsv /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0 /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_20k.blow5
+[main] Real time: 245.356 sec; CPU time: 53.225 sec; Peak RAM: 3.887 GB
+

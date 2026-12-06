@@ -1,0 +1,39 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_hac@v5.0.0
+input path:         /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_1k.blow5
+output path:        /home/riley/bench-out/tmp/upstream__dna_hac_1k__B__timed5__1792724217155.fastq
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     128
+no. threads:        8
+overlap:            150
+
+[parse_qscore_params::INFO] mean_qscore_start_pos not found in config toml, setting default to 60
+[basecaller_main::0.336*3.63] 1000 Entries (49.5M bytes) loaded
+[basecaller_main::49.391*0.83] 1000 Entries (49.5M bytes) processed
+[basecaller_main] total entries: 1000
+[basecaller_main] total bytes: 49.5 M
+[basecaller_main] model initialization: 0.285 sec
+[basecaller_main] data loading: 0.050 sec
+[basecaller_main] data processing: 49.055 sec
+[basecaller_main]     - parse: 0.359 sec
+[basecaller_main]     - preprocess: 0.015 sec
+[basecaller_main]     - runners: 48.655 sec
+[basecaller_main]          - synchronisation: 0.000 sec
+[basecaller_main]          - model runner [0]: 48.654 sec
+[basecaller_main]             - accept: 0.266 sec
+[basecaller_main]             - basecall: 48.388 sec
+[basecaller_main]                 - inference: 41.206 sec
+[basecaller_main]                 - decode: 5.987 sec
+[basecaller_main]             - modcall: 0.000 sec
+[basecaller_main]     - postprocess: 0.026 sec
+[basecaller_main]     - mod_preprocess: 0.000 sec
+[basecaller_main]     - mod_postprocess: 0.000 sec
+[basecaller_main] data output: 0.022 sec
+[basecaller_main] data free: 0.010 sec
+[main] Version: 0.5.0-beta
+[main] CMD: /home/riley/bench-stages/upstream/slorado basecaller -C 128 -c 12288 -K 4096 -p 150 -o /home/riley/bench-out/tmp/upstream__dna_hac_1k__B__timed5__1792724217155.fastq /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_hac@v5.0.0 /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_1k.blow5
+[main] Real time: 49.451 sec; CPU time: 40.868 sec; Peak RAM: 4.215 GB
+

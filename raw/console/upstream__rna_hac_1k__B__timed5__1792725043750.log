@@ -1,0 +1,39 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/rna004_130bps_hac@v5.1.0
+input path:         /home/riley/data/rna_1k.blow5
+output path:        /home/riley/bench-out/tmp/upstream__rna_hac_1k__B__timed5__1792725043750.fastq
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     128
+no. threads:        8
+overlap:            150
+
+[parse_qscore_params::INFO] mean_qscore_start_pos not found in config toml, setting default to 60
+[basecaller_main::0.335*3.70] 1000 Entries (34.0M bytes) loaded
+[basecaller_main::38.306*0.84] 1000 Entries (34.0M bytes) processed
+[basecaller_main] total entries: 1000
+[basecaller_main] total bytes: 34.0 M
+[basecaller_main] model initialization: 0.294 sec
+[basecaller_main] data loading: 0.039 sec
+[basecaller_main] data processing: 37.971 sec
+[basecaller_main]     - parse: 0.125 sec
+[basecaller_main]     - preprocess: 0.052 sec
+[basecaller_main]     - runners: 37.783 sec
+[basecaller_main]          - synchronisation: 0.000 sec
+[basecaller_main]          - model runner [0]: 37.783 sec
+[basecaller_main]             - accept: 0.200 sec
+[basecaller_main]             - basecall: 37.582 sec
+[basecaller_main]                 - inference: 32.362 sec
+[basecaller_main]                 - decode: 4.177 sec
+[basecaller_main]             - modcall: 0.000 sec
+[basecaller_main]     - postprocess: 0.010 sec
+[basecaller_main]     - mod_preprocess: 0.000 sec
+[basecaller_main]     - mod_postprocess: 0.000 sec
+[basecaller_main] data output: 0.006 sec
+[basecaller_main] data free: 0.007 sec
+[main] Version: 0.5.0-beta
+[main] CMD: /home/riley/bench-stages/upstream/slorado basecaller -C 128 -c 12288 -K 4096 -p 150 -o /home/riley/bench-out/tmp/upstream__rna_hac_1k__B__timed5__1792725043750.fastq /home/riley/slorado-riley-v2/models/rna004_130bps_hac@v5.1.0 /home/riley/data/rna_1k.blow5
+[main] Real time: 38.350 sec; CPU time: 32.170 sec; Peak RAM: 4.586 GB
+

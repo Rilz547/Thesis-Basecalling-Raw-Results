@@ -1,0 +1,11 @@
+[2026-11-19 18:00:04.910] [info] Running: "basecaller" "/home/riley/slorado-riley-v2/models/rna004_130bps_fast@v5.1.0" "/home/riley/data/pod5/rna_20k.pod5" "--emit-fastq" "--no-trim" "--disable-read-splitting" "-x" "cuda:0"
+[2026-11-19 18:00:04.918] [info]  - BAM format does not support `U`, so RNA output files will include `T` instead of `U` for all file types.
+[2026-11-19 18:00:04.999] [info] Using CUDA devices:
+[2026-11-19 18:00:04.999] [info] cuda:0 - Orin
+[2026-11-19 18:00:05.764] [info]  - Note: FASTQ output is not recommended as not all data can be preserved.
+[2026-11-19 18:00:05.765] [info] > Creating basecall pipeline
+[2026-11-19 18:01:22.770] [info] > Finished in (ms): 76998
+[2026-11-19 18:01:22.770] [info] > Simplex reads basecalled: 19997
+[2026-11-19 18:01:22.770] [info] > Simplex reads filtered: 3
+[2026-11-19 18:01:22.770] [info] > Basecalled @ Samples/s: 9.374968e+06
+[2026-11-19 18:01:22.771] [info] > Finished

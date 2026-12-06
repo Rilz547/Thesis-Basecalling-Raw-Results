@@ -1,0 +1,94 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0
+input path:         /home/riley/data/PGXXXX230339_reads_500k.blow5
+output path:        /home/riley/bench-out/tmp/spec__dna_fast_500k__B__timed1__1792811975347.fastq
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     128
+no. threads:        8
+overlap:            150
+overlap decode:     yes
+fixed-c batch:      no (narrow partials)
+flush threshold:    64
+speculative decode: yes
+spec repair thr:    10.00
+spec margin thr:    2.00
+spec overlap repair:yes
+spec agreement:     no
+
+[parse_qscore_params::INFO] mean_qscore_start_pos not found in config toml, setting default to 60
+[basecaller_main::0.897*1.62] 4096 Entries (201.7M bytes) loaded
+[basecaller_main::34.129*0.35] 4096 Entries (201.7M bytes) processed
+[basecaller_main::34.730*0.35] 4096 Entries (212.8M bytes) loaded
+[basecaller_main::67.893*0.31] 4096 Entries (212.8M bytes) processed
+[basecaller_main::68.465*0.31] 4096 Entries (198.2M bytes) loaded
+[basecaller_main::99.259*0.30] 4096 Entries (198.2M bytes) processed
+[basecaller_main::99.666*0.30] 4096 Entries (203.8M bytes) loaded
+[basecaller_main::131.383*0.29] 4096 Entries (203.8M bytes) processed
+[basecaller_main::131.814*0.29] 4096 Entries (210.7M bytes) loaded
+[basecaller_main::165.064*0.28] 4096 Entries (210.7M bytes) processed
+[basecaller_main::165.476*0.28] 4096 Entries (196.0M bytes) loaded
+[basecaller_main::196.700*0.28] 4096 Entries (196.0M bytes) processed
+[basecaller_main::197.127*0.28] 4096 Entries (211.6M bytes) loaded
+[basecaller_main::229.836*0.28] 4096 Entries (211.6M bytes) processed
+[basecaller_main::230.256*0.28] 4096 Entries (206.5M bytes) loaded
+[basecaller_main::262.275*0.28] 4096 Entries (206.5M bytes) processed
+[basecaller_main::262.697*0.28] 4096 Entries (202.5M bytes) loaded
+[basecaller_main::294.396*0.27] 4096 Entries (202.5M bytes) processed
+[basecaller_main::294.815*0.27] 4096 Entries (204.8M bytes) loaded
+[basecaller_main::326.422*0.27] 4096 Entries (204.8M bytes) processed
+[basecaller_main::326.832*0.27] 4096 Entries (202.6M bytes) loaded
+[basecaller_main::358.383*0.27] 4096 Entries (202.6M bytes) processed
+[basecaller_main::358.786*0.27] 4096 Entries (204.4M bytes) loaded
+[basecaller_main::390.260*0.27] 4096 Entries (204.4M bytes) processed
+[basecaller_main::390.684*0.27] 4096 Entries (201.3M bytes) loaded
+[basecaller_main::421.917*0.27] 4096 Entries (201.3M bytes) processed
+[basecaller_main::422.315*0.27] 4096 Entries (205.3M bytes) loaded
+[basecaller_main::454.141*0.27] 4096 Entries (205.3M bytes) processed
+[basecaller_main::454.560*0.27] 4096 Entries (206.3M bytes) loaded
+[basecaller_main::486.771*0.27] 4096 Entries (206.3M bytes) processed
+[basecaller_main::487.192*0.27] 4096 Entries (206.3M bytes) loaded
+[basecaller_main::519.491*0.27] 4096 Entries (206.3M bytes) processed
+[basecaller_main::519.892*0.27] 4096 Entries (205.1M bytes) loaded
+[basecaller_main::552.199*0.27] 4096 Entries (205.1M bytes) processed
+[basecaller_main::552.602*0.27] 4096 Entries (202.6M bytes) loaded
+[basecaller_main::584.541*0.27] 4096 Entries (202.6M bytes) processed
+[basecaller_main::584.972*0.27] 4096 Entries (199.6M bytes) loaded
+[basecaller_main::616.191*0.27] 4096 Entries (199.6M bytes) processed
+[basecaller_main::616.613*0.27] 4096 Entries (209.2M bytes) loaded
+[basecaller_main::649.493*0.27] 4096 Entries (209.2M bytes) processed
+[basecaller_main::649.910*0.27] 4096 Entries (207.3M bytes) loaded
+[basecaller_main::682.351*0.27] 4096 Entries (207.3M bytes) processed
+[basecaller_main::682.755*0.27] 4096 Entries (206.3M bytes) loaded
+[basecaller_main::715.250*0.27] 4096 Entries (206.3M bytes) processed
+[basecaller_main::715.656*0.27] 4096 Entries (202.3M bytes) loaded
+[basecaller_main::747.231*0.27] 4096 Entries (202.3M bytes) processed
+[basecaller_main::747.642*0.27] 4096 Entries (205.5M bytes) loaded
+[basecaller_main::779.869*0.27] 4096 Entries (205.5M bytes) processed
+[basecaller_main::780.275*0.27] 4096 Entries (200.8M bytes) loaded
+[basecaller_main::811.514*0.27] 4096 Entries (200.8M bytes) processed
+[basecaller_main::811.938*0.27] 4096 Entries (200.8M bytes) loaded
+[basecaller_main::843.483*0.27] 4096 Entries (200.8M bytes) processed
+[basecaller_main::843.868*0.27] 4096 Entries (200.3M bytes) loaded
+[basecaller_main::875.376*0.27] 4096 Entries (200.3M bytes) processed
+[basecaller_main::875.790*0.27] 4096 Entries (206.1M bytes) loaded
+[basecaller_main::907.687*0.27] 4096 Entries (206.1M bytes) processed
+[basecaller_main::908.115*0.27] 4096 Entries (209.3M bytes) loaded
+[basecaller_main::940.494*0.27] 4096 Entries (209.3M bytes) processed
+[basecaller_main::940.897*0.27] 4096 Entries (207.7M bytes) loaded
+[basecaller_main::973.295*0.27] 4096 Entries (207.7M bytes) processed
+[basecaller_main::973.708*0.27] 4096 Entries (202.6M bytes) loaded
+[basecaller_main::1005.553*0.27] 4096 Entries (202.6M bytes) processed
+[basecaller_main::1005.972*0.27] 4096 Entries (202.4M bytes) loaded
+[basecaller_main::1037.379*0.27] 4096 Entries (202.4M bytes) processed
+[basecaller_main::1037.782*0.27] 4096 Entries (198.5M bytes) loaded
+[basecaller_main::1068.879*0.27] 4096 Entries (198.5M bytes) processed
+[basecaller_main::1069.310*0.27] 4096 Entries (204.7M bytes) loaded
+[basecaller_main::1101.043*0.27] 4096 Entries (204.7M bytes) processed
+[basecaller_main::1101.439*0.27] 4096 Entries (204.4M bytes) loaded
+[basecaller_main::1133.560*0.27] 4096 Entries (204.4M bytes) processed
+[basecaller_main::1133.941*0.27] 4096 Entries (194.4M bytes) loaded
+[basecaller_main::1164.589*0.27] 4096 Entries (194.4M bytes) processed
+[basecaller_main::1164.997*0.27] 4096 Entries (198.3M bytes) loaded

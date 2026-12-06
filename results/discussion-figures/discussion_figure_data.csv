@@ -1,0 +1,53 @@
+figure,cell,series,value,unit
+decode_share_vs_saving,dna_fast_20k,decode share of ov_off run,32.829,% of ov_off run time
+decode_share_vs_saving,dna_fast_20k,time saved (spec),22.200,% of ov_off run time
+decode_share_vs_saving,dna_fast_20k,saved as share of ceiling,67.6,%
+decode_share_vs_saving,rna_fast_20k,decode share of ov_off run,29.530,% of ov_off run time
+decode_share_vs_saving,rna_fast_20k,time saved (lb_best),17.290,% of ov_off run time
+decode_share_vs_saving,rna_fast_20k,saved as share of ceiling,58.6,%
+decode_share_vs_saving,dna_hac_20k,decode share of ov_off run,9.209,% of ov_off run time
+decode_share_vs_saving,dna_hac_20k,time saved (lb_best),3.840,% of ov_off run time
+decode_share_vs_saving,dna_hac_20k,saved as share of ceiling,41.7,%
+decode_share_vs_saving,rna_hac_20k,decode share of ov_off run,8.622,% of ov_off run time
+decode_share_vs_saving,rna_hac_20k,time saved (lb_best),2.510,% of ov_off run time
+decode_share_vs_saving,rna_hac_20k,saved as share of ceiling,29.1,%
+energy_idle_vs_work,dna_fast_20k,ov_off idle_J,1036.600,J
+energy_idle_vs_work,dna_fast_20k,ov_off above_idle_J,1778.600,J
+energy_idle_vs_work,dna_fast_20k,ov_off gross_J,2815.200,J
+energy_idle_vs_work,dna_fast_20k,ov_off idle_pct_of_ov_off_gross,36.822,% of ov_off gross
+energy_idle_vs_work,dna_fast_20k,ov_off above_idle_pct_of_ov_off_gross,63.178,% of ov_off gross
+energy_idle_vs_work,dna_fast_20k,spec idle_J,805.700,J
+energy_idle_vs_work,dna_fast_20k,spec above_idle_J,1650.300,J
+energy_idle_vs_work,dna_fast_20k,spec gross_J,2456.000,J
+energy_idle_vs_work,dna_fast_20k,spec idle_pct_of_ov_off_gross,28.620,% of ov_off gross
+energy_idle_vs_work,dna_fast_20k,spec above_idle_pct_of_ov_off_gross,58.621,% of ov_off gross
+energy_idle_vs_work,rna_fast_20k,ov_off idle_J,847.500,J
+energy_idle_vs_work,rna_fast_20k,ov_off above_idle_J,1400.700,J
+energy_idle_vs_work,rna_fast_20k,ov_off gross_J,2248.200,J
+energy_idle_vs_work,rna_fast_20k,ov_off idle_pct_of_ov_off_gross,37.697,% of ov_off gross
+energy_idle_vs_work,rna_fast_20k,ov_off above_idle_pct_of_ov_off_gross,62.303,% of ov_off gross
+energy_idle_vs_work,rna_fast_20k,lb_best idle_J,693.300,J
+energy_idle_vs_work,rna_fast_20k,lb_best above_idle_J,1371.900,J
+energy_idle_vs_work,rna_fast_20k,lb_best gross_J,2065.200,J
+energy_idle_vs_work,rna_fast_20k,lb_best idle_pct_of_ov_off_gross,30.838,% of ov_off gross
+energy_idle_vs_work,rna_fast_20k,lb_best above_idle_pct_of_ov_off_gross,61.022,% of ov_off gross
+energy_idle_vs_work,dna_hac_20k,ov_off idle_J,4625.100,J
+energy_idle_vs_work,dna_hac_20k,ov_off above_idle_J,10734.100,J
+energy_idle_vs_work,dna_hac_20k,ov_off gross_J,15359.200,J
+energy_idle_vs_work,dna_hac_20k,ov_off idle_pct_of_ov_off_gross,30.113,% of ov_off gross
+energy_idle_vs_work,dna_hac_20k,ov_off above_idle_pct_of_ov_off_gross,69.887,% of ov_off gross
+energy_idle_vs_work,dna_hac_20k,lb_best idle_J,4449.500,J
+energy_idle_vs_work,dna_hac_20k,lb_best above_idle_J,10765.100,J
+energy_idle_vs_work,dna_hac_20k,lb_best gross_J,15214.600,J
+energy_idle_vs_work,dna_hac_20k,lb_best idle_pct_of_ov_off_gross,28.970,% of ov_off gross
+energy_idle_vs_work,dna_hac_20k,lb_best above_idle_pct_of_ov_off_gross,70.089,% of ov_off gross
+energy_idle_vs_work,rna_hac_20k,ov_off idle_J,3744.700,J
+energy_idle_vs_work,rna_hac_20k,ov_off above_idle_J,8719.600,J
+energy_idle_vs_work,rna_hac_20k,ov_off gross_J,12464.300,J
+energy_idle_vs_work,rna_hac_20k,ov_off idle_pct_of_ov_off_gross,30.043,% of ov_off gross
+energy_idle_vs_work,rna_hac_20k,ov_off above_idle_pct_of_ov_off_gross,69.957,% of ov_off gross
+energy_idle_vs_work,rna_hac_20k,lb_best idle_J,3611.100,J
+energy_idle_vs_work,rna_hac_20k,lb_best above_idle_J,8784.200,J
+energy_idle_vs_work,rna_hac_20k,lb_best gross_J,12395.300,J
+energy_idle_vs_work,rna_hac_20k,lb_best idle_pct_of_ov_off_gross,28.972,% of ov_off gross
+energy_idle_vs_work,rna_hac_20k,lb_best above_idle_pct_of_ov_off_gross,70.475,% of ov_off gross

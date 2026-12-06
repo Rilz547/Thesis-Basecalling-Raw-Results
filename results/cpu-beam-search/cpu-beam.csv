@@ -1,0 +1,5 @@
+cell,cb_off_n,cb_off_mean_s,cb_off_sd_s,cb_on_n,cb_on_mean_s,cb_on_sd_s,time_change_pct,speedup_x,energy_change_pct,net_energy_change_pct,cb_off_median_identity,cb_on_median_identity,cb_off_gpu_load_pct,cb_on_gpu_load_pct,cb_off_cpu_util_pct,cb_on_cpu_util_pct,cb_off_P_mean_W,cb_on_P_mean_W,note
+dna_fast_1k,5,10.973,0.014,5,12.026,0.048,9.59,0.912,20.63,27.91,0.941,0.941,85.13,62.92,6.35,60.31,12.8,14.09,
+dna_fast_20k,3,195.953,0.261,3,218.055,0.364,11.28,0.899,19.92,24.76,0.939,0.939,92.7,65.62,5.24,65.3,14.12,15.22,
+dna_hac_1k,5,46.159,0.086,5,56.324,0.152,22.02,0.82,17.15,14.9,0.977,0.977,94.54,79.97,15.81,28.3,16.57,15.91,
+dna_hac_20k,,,,,,,,,,,,,,,,,,,cb_on not measured: the harness stall detector killed every attempt (no progress output)

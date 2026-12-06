@@ -1,0 +1,23 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/rna004_130bps_fast@v5.1.0
+input path:         /home/riley/data/PNXRXX240011_reads_20k.blow5
+output path:        /dev/null
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     128
+no. threads:        8
+overlap:            150
+overlap decode:     no
+
+[parse_qscore_params::INFO] mean_qscore_start_pos not found in config toml, setting default to 60
+[basecaller_main::0.685*2.09] 4096 Entries (148.9M bytes) loaded
+[basecaller_main::35.538*0.27] 4096 Entries (148.9M bytes) processed
+[basecaller_main::35.920*0.28] 4096 Entries (147.4M bytes) loaded
+[basecaller_main::69.157*0.24] 4096 Entries (147.4M bytes) processed
+[basecaller_main::69.575*0.24] 4096 Entries (146.7M bytes) loaded
+[basecaller_main::102.442*0.22] 4096 Entries (146.7M bytes) processed
+[basecaller_main::102.669*0.23] 4096 Entries (147.1M bytes) loaded
+[basecaller_main::135.570*0.22] 4096 Entries (147.1M bytes) processed
+[basecaller_main::135.635*0.22] 3616 Entries (129.1M bytes) loaded

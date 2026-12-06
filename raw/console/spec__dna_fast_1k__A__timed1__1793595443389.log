@@ -1,0 +1,103 @@
+
+slorado base-caller version 0.5.0-beta
+model path:         /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0
+input path:         /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_1k.blow5
+output path:        /dev/null
+device:             cuda:all
+chunk size:         12288
+read batch size:    4096
+gpu batch size:     32
+no. threads:        8
+overlap:            150
+overlap decode:     yes
+fixed-c batch:      no (narrow partials)
+flush threshold:    64
+speculative decode: yes
+spec repair thr:    10.00
+spec margin thr:    2.00
+spec overlap repair:yes
+spec agreement:     no
+
+[parse_qscore_params::INFO] mean_qscore_start_pos not found in config toml, setting default to 60
+[basecaller_main::0.256*4.50] 1000 Entries (49.5M bytes) loaded
+[basecaller_main::13.200*0.36] 1000 Entries (49.5M bytes) processed
+
+[basecaller_main] total entries: 1000
+[basecaller_main] total bytes: 49.5 M
+[basecaller_main] model initialization: 0.204 sec
+[basecaller_main] data loading: 0.051 sec
+[basecaller_main] data processing: 12.944 sec
+[basecaller_main]     - parse: 0.377 sec
+[basecaller_main]     - preprocess: 0.014 sec
+[basecaller_main]     - runners: 12.531 sec
+[basecaller_main]          - synchronisation: 0.000 sec
+[basecaller_main]          - model runner [0]: 12.528 sec
+[basecaller_main]             - accept: 0.249 sec
+[basecaller_main]             - basecall: 12.279 sec
+[basecaller_main]                 - inference: 2.526 sec
+[basecaller_main]                     - conv_stack: 0.491 sec
+[basecaller_main]                         - input [N,C,T]: [32, 1, 12288]
+[basecaller_main]                         - conv[0]: 0.304 sec
+[basecaller_main]                             in  [N,C,T]: [32, 1, 12288]
+[basecaller_main]                             out [N,C,T]: [32, 16, 12288]
+[basecaller_main]                             op: 0.260 sec  act: 0.044 sec
+[basecaller_main]                         - conv[1]: 0.107 sec
+[basecaller_main]                             in  [N,C,T]: [32, 16, 12288]
+[basecaller_main]                             out [N,C,T]: [32, 16, 12288]
+[basecaller_main]                             op: 0.094 sec  act: 0.013 sec
+[basecaller_main]                         - conv[2]: 0.078 sec
+[basecaller_main]                             in  [N,C,T]: [32, 16, 12288]
+[basecaller_main]                             out [N,C,T]: [32, 96, 2048]
+[basecaller_main]                             op: 0.066 sec  act: 0.012 sec
+[basecaller_main]                         - transpose: 0.001 sec
+[basecaller_main]                             in  [N,C,T]: [32, 96, 2048]
+[basecaller_main]                             out [N,T,C]: [32, 2048, 96]
+[basecaller_main]                     - rnns: 1.093 sec
+[basecaller_main]                         - rnn[0] (reverse): 0.455 sec
+[basecaller_main]                             in  [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             flip: 0.025 sec  lstm: 0.430 sec
+[basecaller_main]                         - rnn[1] (forward): 0.161 sec
+[basecaller_main]                             in  [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             flip: 0.014 sec  lstm: 0.147 sec
+[basecaller_main]                         - rnn[2] (reverse): 0.155 sec
+[basecaller_main]                             in  [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             flip: 0.013 sec  lstm: 0.143 sec
+[basecaller_main]                         - rnn[3] (forward): 0.155 sec
+[basecaller_main]                             in  [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             flip: 0.012 sec  lstm: 0.142 sec
+[basecaller_main]                         - rnn[4] (reverse): 0.154 sec
+[basecaller_main]                             in  [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             out [N,T,C]: [32, 2048, 96]
+[basecaller_main]                             flip: 0.012 sec  lstm: 0.142 sec
+[basecaller_main]                         - rnn_out_flip: 0.013 sec
+[basecaller_main]                             out [N,T,C]: [32, 2048, 96]
+[basecaller_main]                     - crf_1: 0.047 sec
+[basecaller_main]                         in  [N,T,C]: [32, 2048, 96]
+[basecaller_main]                         out [N,T,C]: [32, 2048, 256]
+[basecaller_main]                     - crf_2: 0.000 sec
+[basecaller_main]                     - clamp: 0.008 sec
+[basecaller_main]                 - decode: 11.832 sec
+[basecaller_main]                     - scores [N,T,C]: [10, 2048, 256]
+[basecaller_main]                     - bwd_scan: 0.751 sec
+[basecaller_main]                     - beam_search: 5.138 sec
+[basecaller_main]                     - draft (greedy): 0.452 sec
+[basecaller_main]                     - fwd_post_scan: 2.764 sec
+[basecaller_main]                     - qual_data: 1.361 sec
+[basecaller_main]                     - gen_sequence: 0.789 sec
+[basecaller_main]                     - d2h_copy: 0.006 sec
+[basecaller_main]             - modcall: 0.000 sec
+[basecaller_main] load-imbalance: 160 GPU batches (1 tail), 5100 real chunks, 20 padded slots -> 0.4% of 5120 launched GPU slots wasted on padding
+[basecaller_main] speculative: drafted 5100, repaired 1224 (alpha=0.760 accept), draft 0.118s repair 6.450s
+[basecaller_main]     - postprocess: 0.022 sec
+[basecaller_main]     - mod_preprocess: 0.000 sec
+[basecaller_main]     - mod_postprocess: 0.000 sec
+[basecaller_main] data output: 0.006 sec
+[basecaller_main] data free: 0.011 sec
+[main] Version: 0.5.0-beta
+[main] CMD: /home/riley/bench-stages/spec/slorado basecaller -C 128 -c 12288 -K 4096 -p 150 --overlap-decode=yes --fixed-c-batch=no --speculative-decode=yes --spec-repair-threshold=10 --spec-margin-threshold=2 --spec-overlap-repair=yes --flush-threshold=64 -C 32 -o /dev/null /home/riley/slorado-riley-v2/models/dna_r10.4.1_e8.2_400bps_fast@v5.0.0 /home/riley/slorado-riley-v2/test/PGXXXX230339/reads_1k.blow5
+[main] Real time: 13.221 sec; CPU time: 4.744 sec; Peak RAM: 1.954 GB
+

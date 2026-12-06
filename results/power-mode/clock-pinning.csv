@@ -1,0 +1,7 @@
+block,cell,stage,n,t_real_mean_s,t_real_sd_s,E_gross_mean_J,P_mean_W,P_idle_W,gpu_mhz_mean,note
+1: jetson_clocks off,dna_fast_1k,spec,5,9.14,0.047,126.7,13.86,5.16,824.0,25 W mode; outside the frozen harness's pre-flight checks
+1: jetson_clocks off,dna_hac_1k,spec,5,45.685,0.254,770.7,16.87,5.16,891.0,25 W mode; outside the frozen harness's pre-flight checks
+2: jetson_clocks on,dna_fast_1k,spec,5,8.817,0.02,129.5,14.69,7.0,918.0,25 W mode; outside the frozen harness's pre-flight checks
+2: jetson_clocks on,dna_hac_1k,spec,5,44.783,0.332,771.8,17.23,7.0,918.0,25 W mode; outside the frozen harness's pre-flight checks
+3: jetson_clocks off again,dna_fast_1k,spec,5,9.106,0.018,126.5,13.89,5.17,824.0,25 W mode; outside the frozen harness's pre-flight checks
+3: jetson_clocks off again,dna_hac_1k,spec,5,45.042,0.128,767.3,17.04,5.17,895.0,25 W mode; outside the frozen harness's pre-flight checks
