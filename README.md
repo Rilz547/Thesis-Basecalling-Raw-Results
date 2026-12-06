@@ -1,6 +1,6 @@
 # Basecalling Raw Results
 
-Raw measurements and chart-ready results for the my thesis "Optimising Lightweight Nanopore Basecalling Models for Edge Computing Devices" (slorado on a Jetson Orin Nano).
+Raw measurements and chart-ready results for my thesis "Optimising Lightweight Nanopore Basecalling Models for Edge Computing Devices" (slorado on a Jetson Orin Nano).
 
 | folder                 | what                                                                                                                                                                                                                                                                  |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -15,9 +15,3 @@ python3 build/build_results.py
 ```
 
 This rewrites the built CSVs in `results/` from `raw/`. Re-running leaves them unchanged.
-
-## Not in this repo
-
-- The basecalled FASTQs (about 12 GB) and the minimap2 genome index.
-- The test harness itself.
-- Earlier material from before this layout: the Thesis B experiments, the full campaign working folder, handoff notes and helper scripts. They are in git history; the tag `pre-restructure` marks the last commit that still has them.
